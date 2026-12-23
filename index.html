@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fdfbf9,#241f1b);--ink:light-dark(#2c1f1d,#f0ece8);--soft:light-dark(#7d6a65,#b0aba6);--line:light-dark(#e9e0db,#403831);--soy:#1c1815;--link:light-dark(#8a2f3b,#eba9a6);--memo:light-dark(#f5eeea,#322b26)}
+:root{color-scheme:light dark;--bg:light-dark(#fdfbf9,#241f1b);--ink:light-dark(#2c1f1d,#f0ece8);--soft:light-dark(#7d6a65,#b0aba6);--line:light-dark(#e9e0db,#403831);--soy:#1c1815;--dish:light-dark(#96541a,#e6b57e);--link:light-dark(#8a2f3b,#eba9a6);--memo:light-dark(#f5eeea,#322b26)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:90px}
@@ -42,11 +42,16 @@ h2{font-size:30px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
 ul{list-style:none;margin:0;padding:0}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:44px}
 .dishes>li{padding:18px 0 12px;border-bottom:1px solid var(--line)}
-h3{margin:0;font-size:18px;font-weight:600;line-height:1.35}
+h3{margin:0;color:var(--dish);font-size:18px;font-weight:600;line-height:1.35}
 .dishes div{display:flex;align-items:center;gap:12px}
 .dishes button{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .dishes b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dishes div>b{flex:1}
+.dishes .like{flex:none;justify-content:center;width:48px;height:48px;margin:0 -8px 0 -13px;color:light-dark(#a8958e,#8f8680)}
+.dishes .like[aria-pressed=true]{color:light-dark(#a83344,#e58a8f)}
+.like svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.like[aria-pressed=true] svg{fill:currentColor}
+nav .like{gap:7px;color:var(--link)}
 .dishes i{flex:none;padding:1px 9px;border-radius:12px;background:var(--memo);color:var(--link);font-size:13px;font-style:normal}
 .dishes [aria-expanded=true] i{background:light-dark(#8a2f3b,#9c3c47);color:#fff}
 .dishes button:focus-visible{outline-offset:-2px}
@@ -58,6 +63,7 @@ h3{margin:0;font-size:18px;font-weight:600;line-height:1.35}
 footer{height:64px}
 @media(max-width:600px){header .in{min-height:132px;padding-block:20px}h1{font-size:clamp(25px,7.2vw,30px)}header p{display:none}header img{width:100%;right:-11%}
 nav{display:grid;grid-template-columns:repeat(5,auto);gap:2px 0;padding-block:10px 0;margin-inline:-10px}nav button{justify-content:center;min-height:42px;padding:0 5px;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em;white-space:nowrap}
+nav .like{grid-column:1/-1;margin:4px 10px 0;min-height:46px;background:var(--memo);font-size:16px}
 main section:first-child{padding-top:18px}}
 </style></head><body>
 <header><div class="in"><h1>우리집 레시피북</h1><p>요리 이름이나 재료, 초성으로 찾아보세요. 오른쪽 출처를 누르면 영상이 열려요.</p>
@@ -211,13 +217,28 @@ const label=Object.fromEntries(CATS);
 for(const r of RECIPES){r.text=norm([r.name,r.also,r.memo,label[r.cat],...r.links.flatMap(l=>[l[0],l[2]||'',l[3]||'',l[4]||''])].join('|'));r.cho=cho(norm([r.name,...r.links.map(l=>l[0])].join('|')))}
 // 제목을 확인하지 못한 링크는 출처로 부르고, 한 요리에 둘 이상일 때만 번호를 붙인다
 const blank=(r,i)=>{const k=site(r.links[i][1]),a=r.links.filter(l=>!l[0]&&site(l[1])===k);return `${k} 레시피${a.length>1?' '+(a.indexOf(r.links[i])+1):''}`};
+// 좋아요는 보는 사람의 기기에만 저장한다. 제목이나 순서가 바뀌어도 남도록 영상 번호로 기억한다
+const LIKE=true,STORE='recipes-likes';
+const key=u=>{const m=/(?:youtu\.be\/|\/shorts\/|[?&]v=)([\w-]{11})/.exec(u);if(m)return 'y:'+m[1];const i=/instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]+)/.exec(u);return i?'i:'+i[1]:u.replace(/^https?:\/\//,'').replace(/[?#].*$/,'')};
+const load=()=>{try{const a=JSON.parse(localStorage.getItem(STORE));return new Set(Array.isArray(a)?a:[])}catch{return new Set}};
+let likes=LIKE?load():new Set;
+const HEART='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20.3 4.6 13a4.9 4.9 0 0 1 0-7 4.9 4.9 0 0 1 7 0l.4.5.4-.5a4.9 4.9 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z"/></svg>';
+const heart=(name,u)=>LIKE?`<button type="button" class="like" data-like="${esc(key(u))}" aria-pressed="${likes.has(key(u))}" aria-label="${esc(name)} 좋아요">${HEART}</button>`:'';
+const toggle=k=>{
+  // 다른 탭에서 누른 좋아요를 덮어쓰지 않도록 누를 때마다 다시 읽는다
+  const was=likes.has(k);likes=load();was?likes.delete(k):likes.add(k);
+  try{localStorage.setItem(STORE,JSON.stringify([...likes]));say('')}catch{was?likes.add(k):likes.delete(k);say('이 브라우저에서는 좋아요를 저장할 수 없어요.')}
+  // 모아 보기에서 잘못 눌러도 되돌릴 수 있게 줄은 그대로 두고 하트만 바꾼다
+  mark();if(cur==='like'&&!$('q').value.trim())count();
+};
+const mark=()=>document.querySelectorAll('[data-like]').forEach(b=>b.setAttribute('aria-pressed',likes.has(b.dataset.like)));
 // 메모가 있는 레시피만 메모 버튼이 붙고 누르면 펼쳐진다. 오른쪽 출처만 영상으로 연결된다. 검색어가 메모에 걸리면 처음부터 펼친다
 let words=[],no=0,cur='';
-const row=(title,m,src)=>{
+const row=(title,m,src,like='')=>{
   const id='m'+no++,open=!!m&&words.some(w=>w&&norm(m).includes(w));
-  if(!m)return `<li><div><b>${esc(title)}</b>${src}</div></li>`;
-  return `<li><div><button type="button" aria-expanded="${open}" aria-controls="${id}"><b>${esc(title)}</b><i>메모</i></button>${src}</div><section id="${id}"${open?'':' hidden'}><p>${esc(m)}</p></section></li>`};
-const card=r=>`<li><h3>${esc(r.name)}</h3><ul>${r.links.map(([t,u,ch,m],i)=>{const n=t||blank(r,i),s=ch||site(u);return row(n,m,`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(`${r.name} ${n}, ${s}에서 보기`)}">${esc(s)}</a>`)}).join('')}${r.memo?row('어느 레시피 것인지 모르는 메모',r.memo,''):''}</ul></li>`;
+  if(!m)return `<li><div>${like}<b>${esc(title)}</b>${src}</div></li>`;
+  return `<li><div>${like}<button type="button" aria-expanded="${open}" aria-controls="${id}"><b>${esc(title)}</b><i>메모</i></button>${src}</div><section id="${id}"${open?'':' hidden'}><p>${esc(m)}</p></section></li>`};
+const card=(r,only)=>`<li><h3>${esc(r.name)}</h3><ul>${r.links.map(([t,u,ch,m],i)=>{if(only&&!likes.has(key(u)))return '';const n=t||blank(r,i),s=ch||site(u);return row(n,m,`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(`${r.name} ${n}, ${s}에서 보기`)}">${esc(s)}</a>`,heart(`${r.name} ${n}`,u))}).join('')}${r.memo&&!only?row('어느 레시피 것인지 모르는 메모',r.memo,''):''}</ul></li>`;
 // 말하듯 적은 문장에서 요리 이름·재료·분류만 골라낸다
 const VERB=/^(열어|보여|찾아|찾을|알려|틀어|재생|검색|띄워|펼쳐|골라|추천|가르쳐|꺼내|해줘|해주|줘|주세|줄래|주라|볼래|보고|보자|봐|있어|있나|있니|있을|있는|없어|없나|먹고|먹을|먹자|먹는|싶|만드|만들|끓이는|해먹|하는|할까|할래|하고싶)/;
 const FILL=new Set('좀 그 저 나 음 어 자 이제 오늘 지금 여기 거기서 뭐 뭐가 뭐야 무슨 어떻게 어떤 방법 법 레시피 레시피들 요리 요리들 요리법 메뉴 음식 영상 동영상 링크 관련 관련된 종류 들어간 들어가는 넣은 넣는 전부 모두 다 전체 목록 한번 하나 거 것 걸 게 건 내가 우리 클로드'.split(' '));
@@ -246,23 +267,25 @@ const find=s=>{
   const hit=RECIPES.filter(r=>ws.every(w=>r.text.includes(w)||(/^[ㄱ-ㅎ]+$/.test(w)&&r.cho.includes(w))));
   return hit.length?{ws,hit}:parse(s);
 };
+const count=()=>{$('n').textContent=likes.size?`레시피 ${RECIPES.flatMap(r=>r.links).filter(l=>likes.has(key(l[1]))).length}개`:''};
 const draw=()=>{
-  const s=$('q').value.trim(),f=s?find(s):null;
+  const s=$('q').value.trim(),f=s?find(s):null,only=!s&&cur==='like';
   // 검색어가 있으면 분류와 상관없이 전체에서 찾는다.
-  const hit=f?f.hit:RECIPES.filter(r=>!cur||r.cat===cur);
+  const hit=(f?f.hit:RECIPES.filter(r=>only?r.links.some(l=>likes.has(key(l[1]))):!cur||r.cat===cur));
   words=!f?[]:f.ws.length?f.ws:[''];
-  $('cats').innerHTML=[...CATS,['','전체']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('');
+  $('cats').innerHTML=[...CATS,['','전체']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('')+(LIKE?`<button type="button" class="like" data-k="like" aria-pressed="${only}">${HEART}좋아요한 레시피</button>`:'');
   // 처음 화면에서는 개수를 숨기고, 분류나 검색으로 좁혔을 때만 보여준다
-  $('n').textContent=words.length||cur?`요리 ${hit.length}개`:'';
-  $('out').innerHTML=CATS.map(([k,t])=>{const a=hit.filter(r=>r.cat===k);return a.length?`<section><h2>${t}</h2><ul class="dishes">${a.map(card).join('')}</ul></section>`:''}).join('')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
+  $('n').textContent=words.length||cur?`요리 ${hit.length}개`:'';if(only)count();
+  $('out').innerHTML=CATS.map(([k,t])=>{const a=hit.filter(r=>r.cat===k);return a.length?`<section><h2>${t}</h2><ul class="dishes">${a.map(r=>card(r,only)).join('')}</ul></section>`:''}).join('')||(only?'<div id="none"><p>맛있었던 레시피의 하트를 눌러 보세요. 여기에 모아 둘게요.</p></div>':'')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
 };
 $('q').addEventListener('input',()=>{say('');draw()});
 // 배너가 화면 밖으로 나가면 검색창 옆에 맨 위로 버튼을 보인다
 addEventListener('scroll',()=>{$('top').hidden=scrollY<document.querySelector('header').offsetHeight},{passive:true});
 $('top').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){$('q').blur();$('none')||open($('q').value)}});
-$('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=$(b.getAttribute('aria-controls'));p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');cur=b.dataset.k;$('q').value='';draw();document.querySelector(`#cats [data-k="${cur}"]`).focus()}});
+$('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.like)return toggle(b.dataset.like);const p=$(b.getAttribute('aria-controls'));p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');cur=b.dataset.k==='like'&&cur==='like'&&!$('q').value.trim()?'':b.dataset.k;$('q').value='';draw();document.querySelector(`#cats [data-k="${cur}"]`).focus()}});
+if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 draw();
 
 const say=t=>$('say').textContent=t;
