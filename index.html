@@ -51,7 +51,8 @@ h3{margin:0;color:var(--dish);font-size:18px;font-weight:600;line-height:1.35}
 .dishes .like{flex:none;justify-content:center;width:48px;height:48px;margin:0 -8px 0 -13px;color:light-dark(#a8958e,#8f8680)}
 .dishes .like[aria-pressed=true]{color:light-dark(#a83344,#e58a8f)}
 .like svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-.like[aria-pressed=true] svg{fill:currentColor}
+.dishes .like[aria-pressed=true] svg,nav .on svg{fill:currentColor}
+nav .on[aria-pressed=false] svg{color:light-dark(#a83344,#e58a8f)}
 nav .like{gap:7px;color:var(--link)}
 .dishes i{flex:none;padding:1px 9px;border-radius:12px;background:var(--memo);color:var(--link);font-size:13px;font-style:normal}
 .dishes [aria-expanded=true] i{background:light-dark(#8a2f3b,#9c3c47);color:#fff}
@@ -232,7 +233,9 @@ const toggle=k=>{
   // 모아 보기에서 잘못 눌러도 되돌릴 수 있게 줄은 그대로 두고 하트만 바꾼다
   mark();if(cur==='like'&&!$('q').value.trim())count();
 };
-const mark=()=>document.querySelectorAll('[data-like]').forEach(b=>b.setAttribute('aria-pressed',likes.has(b.dataset.like)));
+// 좋아요가 하나라도 있으면 모아 보기 버튼의 하트도 채운다
+const any=()=>RECIPES.some(r=>r.links.some(l=>likes.has(key(l[1]))));
+const mark=()=>{document.querySelectorAll('[data-like]').forEach(b=>b.setAttribute('aria-pressed',likes.has(b.dataset.like)));document.querySelector('nav .like').classList.toggle('on',any())};
 // 메모가 있는 레시피만 메모 버튼이 붙고 누르면 펼쳐진다. 오른쪽 출처만 영상으로 연결된다. 검색어가 메모에 걸리면 처음부터 펼친다
 let words=[],no=0,cur='';
 const row=(title,m,src,like='')=>{
@@ -274,7 +277,7 @@ const draw=()=>{
   // 검색어가 있으면 분류와 상관없이 전체에서 찾는다.
   const hit=(f?f.hit:RECIPES.filter(r=>only?r.links.some(l=>likes.has(key(l[1]))):!cur||r.cat===cur));
   words=!f?[]:f.ws.length?f.ws:[''];
-  $('cats').innerHTML=CATS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('')+(LIKE?`<button type="button" class="like" data-k="like" aria-pressed="${only}">${HEART}좋아요한 레시피</button>`:'');
+  $('cats').innerHTML=CATS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('')+(LIKE?`<button type="button" class="like${any()?' on':''}" data-k="like" aria-pressed="${only}">${HEART}좋아요한 레시피</button>`:'');
   // 처음 화면에서는 개수를 숨기고, 분류나 검색으로 좁혔을 때만 보여준다
   $('n').textContent=words.length||cur?`요리 ${hit.length}개`:'';if(only)count();
   $('out').innerHTML=(one?[['',label[cur]||'모든 요리']]:CATS).map(([k,t])=>{const a=one?hit:hit.filter(r=>r.cat===k);return a.length?`<section${one?` class="one" aria-label="${t}"`:''}>${one?'':`<h2>${t}</h2>`}<ul class="dishes">${a.map(r=>card(r,only)).join('')}</ul></section>`:''}).join('')||(only?'<div id="none" class="mid"><p>맛있었던 레시피의 하트를 눌러 보세요.<br>여기에 모아 둘게요.</p></div>':'')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
@@ -288,7 +291,7 @@ $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // 고른 분류를 한 번 더 누르면 풀리고 모든 요리가 보인다
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');const k=b.dataset.k;cur=k===cur&&!$('q').value.trim()?'':k;$('q').value='';draw();document.querySelector(`#cats [data-k="${k}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
-const VERSION='a78af4586a';
+const VERSION='2c39e3412e';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
