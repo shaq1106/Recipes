@@ -19,9 +19,9 @@ header{position:relative;background:var(--soy);color:#f6f3ef;overflow:hidden}
 .in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
 header .in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:clamp(300px,34vw,424px);padding-block:40px}
 h1{font-size:clamp(34px,5.4vw,60px)}
-header h1,header p{position:relative;z-index:1}
+header h1,header p{text-shadow:0 1px 10px #000b;position:relative;z-index:1}
 header p{margin:18px 0 0;max-width:19em;color:#cfcac4}
-header img{position:absolute;right:0;top:0;width:min(100%,1300px);height:100%;object-fit:cover;object-position:50% 70%;-webkit-mask-image:linear-gradient(90deg,transparent,#0009 22%,#000 46%);mask-image:linear-gradient(90deg,transparent,#0009 22%,#000 46%)}
+header img{position:absolute;right:0;top:0;width:min(100%,1300px);height:100%;object-fit:cover;object-position:50% var(--Y,70%);-webkit-mask-image:linear-gradient(90deg,transparent,#0009 calc(var(--m,46%)*.48),#000 var(--m,46%));mask-image:linear-gradient(90deg,transparent,#0009 calc(var(--m,46%)*.48),#000 var(--m,46%))}
 #bar{position:sticky;top:0;z-index:2;background:var(--soy)}
 #bar .in{display:flex;gap:16px;align-items:center;padding-block:12px 16px}
 #q{flex:1;height:52px;padding:0 22px;font:inherit;font-size:17px;color:#2c1f1d;background:#fdfbf9;border:0;border-radius:28px}
@@ -63,13 +63,16 @@ nav .like{gap:7px}
 .dishes section p{margin:0}
 #none{padding:48px 0;font-size:18px}#none p{margin:0 0 16px}#none.mid{text-align:center}
 footer{height:64px}
-@media(max-width:600px){header .in{min-height:132px;padding-block:20px}h1{font-size:clamp(25px,7.2vw,30px)}header p{display:none}header img{width:100%;right:-11%}
+@media(max-width:600px){header .in{min-height:132px;padding-block:20px}h1{font-size:clamp(25px,7.2vw,30px)}header p{display:none}header img{width:var(--w,100%);right:var(--x,-11%);object-position:50% var(--y,70%)}
 nav{display:grid;grid-template-columns:repeat(20,1fr);gap:2px 0;padding-block:10px 0;margin-inline:-10px}nav button{grid-column:span 4;justify-content:center;min-height:42px;padding:0 5px;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em;white-space:nowrap}
 nav button:nth-child(n+11){grid-column:span 5}nav button.like{grid-column:1/-1;margin:4px 10px 0;min-height:46px;font-size:16px}nav .like[aria-pressed=false]{background:var(--memo)}
 main section:first-child{padding-top:14px}main section.one:first-child{padding-top:2px}}
 </style></head><body>
 <header><div class="in"><h1>우리집 레시피북</h1><p>요리 이름이나 재료, 초성으로 찾아보세요. 오른쪽 출처를 누르면 영상이 열려요.</p>
-<img src="galbi.jpg" alt="김이 오르는 갈비찜"></div></header>
+<img id="hero" alt=""><script>{const P=[["galbi.jpg", "김이 오르는 갈비찜", "-11%", "70%", "70%", "100%", 46], ["pasta.jpg", "새우와 홍합을 올린 해물 파스타", "-11%", "70%", "60%", "100%", 56], ["sushi.jpg", "초밥과 라멘 한 상", "0%", "60%", "60%", "89%", 46]],K='recipes-photo';
+let last=-1,keep=false;try{last=P.findIndex(p=>p[0]===localStorage.getItem(K));keep=!!sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch{}
+const a=P.map((_,i)=>i).filter(i=>i!==last),p=P[keep&&last>=0?last:a[Math.floor(Math.random()*a.length)]],h=document.getElementById('hero');
+h.style.cssText=`--x:${p[2]};--y:${p[3]};--Y:${p[4]};--w:${p[5]};--m:${p[6]}%`;h.alt=p[1];h.src=p[0];try{localStorage.setItem(K,p[0])}catch{}}</script></div></header>
 <div id="bar"><div class="in"><input id="q" type="search" placeholder="예: 닭, 짬뽕, ㄷㅂㅇ" aria-label="레시피 검색" autocomplete="off"><span id="n" role="status"></span><button id="top" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div><p id="say" class="in" role="status"></p></div>
 <main class="in"><nav id="cats" aria-label="종류"></nav><div id="out"></div></main><footer></footer>
 <script>
@@ -293,7 +296,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='825638793a';
+const VERSION='33f79581aa';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -302,7 +305,7 @@ const update=async first=>{
     if(!first&&(scrollY>200||$('q').value||cur!==START))return;
     const page=await fetch(location.href.split('#')[0],{cache:'reload'});
     if(!(await page.text()).includes(`VERSION='${v}'`))return;
-    sessionStorage.setItem('recipes-updated',v);location.reload();
+    sessionStorage.setItem('recipes-updated',v);sessionStorage.setItem('recipes-photo','1');location.reload();
   }catch{}
 };
 update(true);
