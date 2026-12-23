@@ -286,6 +286,21 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){$('q')
 $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.like)return toggle(b.dataset.like);const p=$(b.getAttribute('aria-controls'));p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');cur=b.dataset.k==='like'&&cur==='like'&&!$('q').value.trim()?'':b.dataset.k;$('q').value='';draw();document.querySelector(`#cats [data-k="${cur}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
+const VERSION='b094e59d1e';
+const update=async first=>{
+  try{
+    const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
+    if(!v||v===VERSION||sessionStorage.getItem('recipes-updated')===v)return;
+    // 보던 자리나 검색을 잃지 않도록, 쓰는 중이면 다음에 바꾼다
+    if(!first&&(scrollY>200||$('q').value||cur))return;
+    const page=await fetch(location.href.split('#')[0],{cache:'reload'});
+    if(!(await page.text()).includes(`VERSION='${v}'`))return;
+    sessionStorage.setItem('recipes-updated',v);location.reload();
+  }catch{}
+};
+update(true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
+addEventListener('pageshow',e=>{if(e.persisted)update()});
 draw();
 
 const say=t=>$('say').textContent=t;
