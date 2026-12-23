@@ -271,7 +271,7 @@ const find=s=>{
   const hit=RECIPES.filter(r=>ws.every(w=>r.text.includes(w)||(/^[ㄱ-ㅎ]+$/.test(w)&&r.cho.includes(w))));
   return hit.length?{ws,hit}:parse(s);
 };
-const count=()=>{$('n').textContent=likes.size?`레시피 ${RECIPES.flatMap(r=>r.links).filter(l=>likes.has(key(l[1]))).length}개`:''};
+const count=()=>{$('n').textContent=any()?`레시피 ${RECIPES.flatMap(r=>r.links).filter(l=>likes.has(key(l[1]))).length}개`:''};
 const draw=()=>{
   const s=$('q').value.trim(),f=s?find(s):null,only=!s&&cur==='like',one=!s&&!only; // 처음 화면과 분류를 고른 화면은 구분 제목 없이 이름순으로 한 번에 보여준다
   // 검색어가 있으면 분류와 상관없이 전체에서 찾는다.
@@ -291,13 +291,15 @@ $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // 고른 분류를 한 번 더 누르면 풀리고 모든 요리가 보인다
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');const k=b.dataset.k;cur=k===cur&&!$('q').value.trim()?'':k;$('q').value='';draw();document.querySelector(`#cats [data-k="${k}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
-const VERSION='39db854b9e';
+// 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
+const START=LIKE?'like':'';cur=START;
+const VERSION='825638793a';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
     if(!v||v===VERSION||sessionStorage.getItem('recipes-updated')===v)return;
     // 보던 자리나 검색을 잃지 않도록, 쓰는 중이면 다음에 바꾼다
-    if(!first&&(scrollY>200||$('q').value||cur))return;
+    if(!first&&(scrollY>200||$('q').value||cur!==START))return;
     const page=await fetch(location.href.split('#')[0],{cache:'reload'});
     if(!(await page.text()).includes(`VERSION='${v}'`))return;
     sessionStorage.setItem('recipes-updated',v);location.reload();
