@@ -52,6 +52,7 @@ h3{margin:0;color:var(--dish);font-size:18px;font-weight:600;line-height:1.35}
 .dishes .like[aria-pressed=true]{color:light-dark(#a83344,#e58a8f)}
 .like svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
 .dishes .like[aria-pressed=true] svg,nav .on svg{fill:currentColor}
+nav .on[aria-pressed=false] svg{color:light-dark(#a83344,#e58a8f)}
 nav .like{gap:7px}
 .dishes i{flex:none;padding:1px 9px;border-radius:12px;background:var(--memo);color:var(--link);font-size:13px;font-style:normal}
 .dishes [aria-expanded=true] i{background:light-dark(#8a2f3b,#9c3c47);color:#fff}
@@ -290,7 +291,7 @@ $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // 고른 분류를 한 번 더 누르면 풀리고 모든 요리가 보인다
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');const k=b.dataset.k;cur=k===cur&&!$('q').value.trim()?'':k;$('q').value='';draw();document.querySelector(`#cats [data-k="${k}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
-const VERSION='d6519c238c';
+const VERSION='39db854b9e';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
