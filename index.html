@@ -288,7 +288,7 @@ $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // 고른 분류를 한 번 더 누르면 풀리고 모든 요리가 보인다
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');const k=b.dataset.k;cur=k===cur&&!$('q').value.trim()?'':k;$('q').value='';draw();document.querySelector(`#cats [data-k="${k}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
-const VERSION='87dc1aa010';
+const VERSION='a78af4586a';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -303,6 +303,16 @@ const update=async first=>{
 update(true);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)update()});
 addEventListener('pageshow',e=>{if(e.persisted)update()});
+// 메모장 등에서 링크를 누를 때마다 탭이 쌓이지 않도록, 새 탭이 알리면 뒤에 있던 예전 탭이 스스로 닫힌다.
+// 브라우저가 닫기를 허락하지 않으면 아무 일도 없이 그대로 남는다. 홈 화면이나 PC에 설치한 앱은 알리지도 닫히지도 않는다
+const app=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
+if(!app&&self.BroadcastChannel){
+  const tabs=new BroadcastChannel('recipes-tab');
+  const shut=()=>document.hidden&&self.close();
+  tabs.onmessage=()=>{document.hidden?shut():setTimeout(shut,600)};
+  const hello=()=>{if(document.hidden)return;document.removeEventListener('visibilitychange',hello);tabs.postMessage(1)};
+  if(performance.getEntriesByType('navigation')[0]?.type==='navigate'){document.addEventListener('visibilitychange',hello);hello()}
+}
 draw();
 
 const say=t=>$('say').textContent=t;

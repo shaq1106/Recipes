@@ -4,6 +4,12 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
+ "launch_handler": {
+  "client_mode": [
+   "navigate-existing",
+   "auto"
+  ]
+ },
  "background_color": "#1c1815",
  "theme_color": "#1c1815",
  "icons": [
