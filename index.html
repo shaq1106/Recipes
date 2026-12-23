@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>우리집 레시피북</title>
+<meta name="description" content="요리 이름, 재료, 초성으로 찾는 집밥 레시피 모음">
+<meta property="og:title" content="우리집 레시피북"><meta property="og:type" content="website"><meta property="og:image" content="galbi.jpg">
+<meta name="theme-color" content="#1c1815">
+<meta name="apple-mobile-web-app-title" content="레시피북"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-180.png"><link rel="manifest" href="manifest.json">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdfbf9,#241f1b);--ink:light-dark(#2c1f1d,#f0ece8);--soft:light-dark(#7d6a65,#b0aba6);--line:light-dark(#e9e0db,#403831);--soy:#1c1815;--link:light-dark(#8a2f3b,#eba9a6);--memo:light-dark(#f5eeea,#322b26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2{font-family:"Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400;line-height:1.1;letter-spacing:-.03em;margin:0}
+header{position:relative;background:var(--soy);color:#f6f3ef;overflow:hidden}
+.in{max-width:1240px;margin:auto;padding-inline:max(5vw,16px)}
+header .in{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-height:clamp(300px,34vw,424px);padding-block:40px}
+h1{font-size:clamp(34px,5.4vw,60px)}
+header h1,header p{position:relative;z-index:1}
+header p{margin:18px 0 0;max-width:19em;color:#cfcac4}
+header img{position:absolute;right:0;top:0;width:min(100%,1300px);height:100%;object-fit:cover;object-position:50% 70%;-webkit-mask-image:linear-gradient(90deg,transparent,#0009 22%,#000 46%);mask-image:linear-gradient(90deg,transparent,#0009 22%,#000 46%)}
+#bar{position:sticky;top:0;z-index:2;background:var(--soy)}
+#bar .in{display:flex;gap:16px;align-items:center;padding-block:12px 16px}
+#q{flex:1;height:52px;padding:0 22px;font:inherit;font-size:17px;color:#2c1f1d;background:#fdfbf9;border:0;border-radius:28px}
+#bar #say{display:block;margin-block:0;padding-block:0 14px;color:#e6d5ce;font-size:15px}
+#bar #say:empty{display:none}
+#q::placeholder{color:#7d6a65}
+#top{flex:none;display:grid;place-items:center;width:52px;height:52px;padding:0;border:0;border-radius:50%;background:#9c3c47;color:#fff;cursor:pointer}
+#top[hidden]{display:none}
+#n:empty{display:none}
+#n{color:#e6d5ce;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding-block:22px 4px;margin-inline:-14px}
+nav button{border:0;background:none;font:inherit;cursor:pointer;display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;color:var(--soft);text-decoration:none}
+nav button:hover{color:var(--ink);background:var(--memo)}
+nav button[aria-pressed=true]{background:light-dark(#8a2f3b,#9c3c47);color:#fff}
+:focus-visible{outline:2px solid #d98a6a;outline-offset:2px}
+section{padding-top:44px}
+h2{font-size:30px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+ul{list-style:none;margin:0;padding:0}
+.dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:44px}
+.dishes>li{padding:18px 0 12px;border-bottom:1px solid var(--line)}
+h3{margin:0;font-size:18px;font-weight:600;line-height:1.35}
+.dishes div{display:flex;align-items:center;gap:12px}
+.dishes button{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dishes b{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dishes div>b{flex:1}
+.dishes i{flex:none;padding:1px 9px;border-radius:12px;background:var(--memo);color:var(--link);font-size:13px;font-style:normal}
+.dishes [aria-expanded=true] i{background:light-dark(#8a2f3b,#9c3c47);color:#fff}
+.dishes button:focus-visible{outline-offset:-2px}
+.dishes li li a{flex:none;display:flex;align-items:center;min-height:44px;color:var(--soft);font-size:14px;white-space:nowrap;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:5px}
+.dishes li li a:hover{color:var(--ink);text-decoration-color:currentColor}
+.dishes section{margin:0 0 10px;padding:12px 14px;background:var(--memo);border-radius:8px;font-size:15px}
+.dishes section p{margin:0}
+#none{padding:48px 0;font-size:18px}#none p{margin:0 0 16px}
+footer{height:64px}
+@media(max-width:600px){header .in{min-height:132px;padding-block:20px}h1{font-size:clamp(25px,7.2vw,30px)}header p{display:none}header img{width:100%;right:-11%}
+nav{display:grid;grid-template-columns:repeat(5,auto);gap:2px 0;padding-block:10px 0;margin-inline:-10px}nav button{justify-content:center;min-height:42px;padding:0 5px;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em;white-space:nowrap}
+main section:first-child{padding-top:18px}}
+</style></head><body>
+<header><div class="in"><h1>우리집 레시피북</h1><p>요리 이름이나 재료, 초성으로 찾아보세요. 오른쪽 출처를 누르면 영상이 열려요.</p>
+<img src="galbi.jpg" alt="김이 오르는 갈비찜"></div></header>
+<div id="bar"><div class="in"><input id="q" type="search" placeholder="예: 닭, 짬뽕, ㄷㅂㅇ" aria-label="레시피 검색" autocomplete="off"><span id="n" role="status"></span><button id="top" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div><p id="say" class="in" role="status"></p></div>
+<main class="in"><nav id="cats" aria-label="종류"></nav><div id="out"></div></main><footer></footer>
+<script>
+{
+// 레시피 추가: RECIPES에 한 줄씩 넣는다. links는 [특징 제목, 주소, 채널, 그 레시피만의 메모, 원래 영상 제목(검색에만 쓴다)]. memo는 어느 링크 것인지 모를 때만 쓴다. 제목은 한 줄에 들어가게 12자 안팎으로, 비율이나 재료는 메모에 넣는다, also는 검색에만 쓰는 다른 이름.
+const CATS=[
+["chicken", "닭고기"],
+["pork", "돼지고기"],
+["beef", "소고기"],
+["seafood", "해산물"],
+["soup", "국·탕·찌개"],
+["rice", "밥·덮밥"],
+["noodle", "국수·냉면"],
+["pasta", "파스타·양식"],
+["chinese", "중식"],
+["side", "반찬"],
+["egg", "달걀"],
+["snack", "분식·전"],
+["sauce", "소스·양념"],
+["etc", "식단·모음"]
+];
+const RECIPES=[
+{"cat": "chicken", "name": "로제찜닭", "memo": "", "links": [["", "https://www.instagram.com/reel/DgpTqSCyaIH/"]], "also": "찜닭"},
+{"cat": "chicken", "name": "닭볶음탕", "memo": "", "links": [["", "https://naver.me/5pqEf510", "", "고춧가루 4, 고추장 3, 진간장 3, 물엿 3, 다진 마늘 3, 굴소스 1, 맛술 10"]], "also": "닭도리탕"},
+{"cat": "chicken", "name": "닭도리탕", "memo": "", "links": [["전문점 따라잡기", "https://youtu.be/3kjgtUafTek", "아하부장", "고춧가루 8, 진간장 2, 미림 2, 굴소스 1, 다진 마늘 1, 소고기 다시다 1, 미원 약간", "기본 닭볶음탕 레시피! 닭도리탕의 평범한 비밀! 전문점 따라잡기 시즌5 \"닭고기\""]], "also": "닭볶음탕"},
+{"cat": "chicken", "name": "닭찜", "memo": "", "links": [["닭다리로 만드는 찜", "https://youtube.com/shorts/wIjXdEHeSeM", "먹블리", "", "#삼계탕 말고 #닭다리 찜 어때요?"]], "also": ""},
+{"cat": "chicken", "name": "대파닭구이", "memo": "", "links": [["소금, 후추만", "https://youtube.com/shorts/R1cJB-k2UaA", "톡톡언니", "닭다리살 소금구이", "‼️닭다리살소금구이"], ["간장·굴소스 양념", "https://www.instagram.com/reel/DXBAhCxkepU/", "", "+ 간장, 굴소스, 설탕, 맛술, 다진 마늘"], ["+ 고춧가루, 케첩", "https://www.instagram.com/reel/DWpZ6cUhGoo/"]], "also": ""},
+{"cat": "chicken", "name": "치킨 구이", "memo": "", "links": [["", "https://www.instagram.com/reel/DSr8ckaE5Zt/"]], "also": "닭구이"},
+{"cat": "chicken", "name": "간장치킨", "memo": "", "links": [["안 튀기는 허니콤보맛", "https://youtu.be/6X4m70GxZ_g", "밥차남", "", "튀기지 않아도 바삭한 순살 간장 치킨 레시피!! 허니콤보맛 👍"]], "also": ""},
+{"cat": "chicken", "name": "지코바", "memo": "", "links": [["5천 원으로 지코바 맛", "https://youtu.be/F_VwcfK6-b0", "쿡꾸", "", "24,500원 지코바, 단돈 5,000원으로 똑같이 만드는 법 (본사 시청 금지)"]], "also": "치킨 숯불양념"},
+{"cat": "pork", "name": "제육볶음", "memo": "고춧가루 1, 고추장 1, 간장 1, 설탕 1, 물엿(매실액) 1, 미림 1, 굴소스 약간, 다진 마늘. 고기를 전분으로 묻힌다.", "links": [["", "https://www.instagram.com/reel/DWIIlx4koyp/"], ["", "https://www.instagram.com/reel/DU7elHmiM08/"], ["", "https://youtu.be/3_cS0SNHXCE"], ["이모카세", "https://www.instagram.com/reel/DS6iLqUCGvY/"], ["전분으로 고기를 버무림", "https://m.cafe.daum.net/ssaumjil/LnOm/3264694?svc=cafeapi&pidx=1"], ["매출 1억 매장 레시피", "https://youtu.be/k32k7we5lHc", "마싯군 썰맨", "", "제육볶음으로 매출1억 대박매장 레시피 95% 오늘 무료공개합니다"], ["김진순 & 이지혜 버전", "https://youtu.be/_76GAeLXKkA", "밉지않은 관종언니", "", "애들 남편 입맛 사로잡은 매출 2억 '김진순 점심시간’ 제육볶음 레시피 최초공개(똥손도 가능)"], ["미원물에서 끓이기", "https://youtu.be/rulgQLdta0U", "첫째아들", "고추장 없이 만드는 양념", "제육볶음 양념에 고추장 빼고 '이걸' 넣어보세요. 감칠맛이 폭팔합니다! / 제육볶음, 제육볶음 황금레시피"]], "also": "제육 볶음"},
+{"cat": "pork", "name": "두루치기", "memo": "", "links": [["82세 할머니의 영업비밀", "https://youtu.be/fLfKPC14Ybc", "전국집밥자랑", "", "82세 할머니의 영업비밀 두루치기(제육볶음) 레시피입니다. | 전국집밥자랑 ep.83"], ["", "https://www.instagram.com/reel/DcIng67ptry/"]], "also": ""},
+{"cat": "pork", "name": "콩나물 불고기", "memo": "", "links": [["", "https://www.instagram.com/reel/DTwz_PjETCs/"]], "also": "콩불"},
+{"cat": "pork", "name": "삼겹살", "memo": "", "links": [["류수영 냄비 통삼겹", "https://youtube.com/shorts/B2atB9ABNiw", "맛볼랭", "꿀 + 마늘 소스 (꿀 3 : 소금 1)", "집에서 냄비에 굽는 류수영 통삼겹살 #류수영 #류수영레시피 #통삼겹 #shortvideo"], ["굽지 않는 수분 대패", "https://youtu.be/rKfz2fOrn9E", "자취요리신", "치킨 스톡 첨가", "제발 대패삼겹살은 절대 굽지 마세요."]], "also": "대패삼겹살"},
+{"cat": "pork", "name": "고추장 삼겹살", "memo": "", "links": [["", "https://www.instagram.com/reel/DRMyAn1iT3H/"], ["", "https://www.instagram.com/reel/DVR-34Hkprx/"]], "also": ""},
+{"cat": "pork", "name": "냉동 갈비 삼겹", "memo": "", "links": [["", "https://www.instagram.com/reel/DZjqLrgvcyp/"]], "also": "삼겹살"},
+{"cat": "pork", "name": "숙주 삼겹찜", "memo": "", "links": [["", "https://www.instagram.com/reel/DQIRFeqjDHY/"]], "also": "삼겹살 숙주찜"},
+{"cat": "pork", "name": "수육", "memo": "", "links": [["대박집 삶는 방법", "https://youtu.be/SqK19VZ2lIs", "양껏", "", "수육 대박집 사장님이 알려준 수육 삶는 법"]], "also": "보쌈"},
+{"cat": "pork", "name": "부타노가쿠니", "memo": "", "links": [["삼겹살로 만드는 부타노가쿠니", "https://youtube.com/shorts/wUWTdVLxi0M", "백수남편", "", "삼겹살 요리 1티어"]], "also": "일본식 삼겹살 조림 동파육"},
+{"cat": "pork", "name": "돼지갈비", "memo": "", "links": [["", "https://www.instagram.com/reel/DbuaGxCxCUO/"], ["", "https://www.instagram.com/reel/DbLKZnVhrmZ/"]], "also": "돼지 갈비"},
+{"cat": "pork", "name": "돼지갈비찜", "memo": "", "links": [["딸기잼이 비밀인 갈비찜", "https://youtu.be/kajxOtfgYH4", "아하부장", "", "돼지갈비찜 레시피는 \"딸기쨈\"이 비밀입니다 이건 그냥 팔아먹으세요 109% 보장합니다 가족들에게 팔아 먹는 레시피"]], "also": ""},
+{"cat": "pork", "name": "윤준모 뼈찜 순살", "memo": "", "links": [["", "https://www.instagram.com/reel/DY2A6vDh6mu/"]], "also": ""},
+{"cat": "pork", "name": "목살 스테이크", "memo": "", "links": [["", "https://www.instagram.com/reel/DYeINaAgCih/"]], "also": ""},
+{"cat": "pork", "name": "목살 알배추찜", "memo": "", "links": [["", "https://naver.me/Gipq6wbi"]], "also": "알배추 찜"},
+{"cat": "pork", "name": "목살 양념튀김", "memo": "", "links": [["주말마다 찾는 그 맛", "https://youtu.be/cbfCvgSg2TQ", "집밥", "", "대박! 딱 한번 이거 먹고 중독됐어요📍너무 맛있어서 가족들이 주말마다 이것만 찾아요👍"]], "also": "양념 튀김"},
+{"cat": "beef", "name": "소고기 갈비살", "memo": "", "links": [["홍대 기찻길 양념 갈비살", "https://youtu.be/FmCNdi_FxKc", "해주오", "", "홍대 기찻길 갈비살 비법 대공개! 소스부터 굽기까지 완벽 재현"], ["수입 갈비살 대박집", "https://youtu.be/5718bGlGNfQ", "마싯군 썰맨", "", "수입갈비살로 빌딩산 알고나면 허무한 레시피"]], "also": ""},
+{"cat": "beef", "name": "갈비", "memo": "", "links": [["", "https://www.instagram.com/reel/DTXMFyuErdR/"]], "also": ""},
+{"cat": "beef", "name": "만원 갈비찜", "memo": "", "links": [["만 원으로 온 가족 갈비찜", "https://youtu.be/8OnlQ9WzRdY", "소식가", "", "단돈 만원으로 갈비찜 온 가족이 풍성하게 먹을 수 있습니다"]], "also": ""},
+{"cat": "beef", "name": "비빔 우삼겹", "memo": "", "links": [["", "https://www.instagram.com/reel/DWD4Z_qknFP/"]], "also": ""},
+{"cat": "beef", "name": "아롱사태 수육", "memo": "", "links": [["아주 간단한 소고기 수육", "https://youtube.com/shorts/gT2zuYe0a5M", "더니", "", "너무 간단한 소고기 수육 레시피 😍"], ["대박집 비법 아롱사태 수육", "https://youtube.com/shorts/rxUKslTWP9k", "쏘미키친", "", "대박집 비법 알려드립니다. 먹자마자 가족들이 감탄하는 아롱사태수육 #shorts"]], "also": ""},
+{"cat": "seafood", "name": "버터 갈릭 쉬림프", "memo": "", "links": [["", "https://www.instagram.com/reel/DUQO39VEo-E/"]], "also": "버터 갈리 쉬림프 새우"},
+{"cat": "seafood", "name": "조개 해감", "memo": "", "links": [["깨끗하게 해감하는 꿀팁 2가지", "https://youtube.com/shorts/58CcKnjNPpw", "빵야로그", "", "조개 깨끗하게 해감하는 방법! 꿀팁 2가지✨#shorts #조개해감"]], "also": "바지락 손질"},
+{"cat": "soup", "name": "청국장", "memo": "", "links": [["킴서울의 청국장", "https://youtube.com/shorts/pgjhy0ZZUDo", "킴서울", "", "나이먹으면 입맛도 변함 #청국장"]], "also": ""},
+{"cat": "soup", "name": "된장찌개", "memo": "", "links": [["", "https://www.instagram.com/reel/DVSH-ccE5lf/"]], "also": ""},
+{"cat": "soup", "name": "김치찌개", "memo": "", "links": [["삼겹살 가게용 김치찌개", "https://youtu.be/ljTiAUA3pd4", "임성근 임짱TV", "", "삼겹살 가게 사장님들만 볼 것!!(feat. 김치찌개)"]], "also": ""},
+{"cat": "soup", "name": "애호박찌개", "memo": "", "links": [["", "https://www.instagram.com/reel/DQWgbUzkpnT/"]], "also": ""},
+{"cat": "soup", "name": "소고기 된장 짜글이", "memo": "", "links": [["", "https://youtu.be/ezStzprMBUE"]], "also": ""},
+{"cat": "soup", "name": "닭계장", "memo": "", "links": [["", "https://www.instagram.com/reel/DhR4rbetTzG/"]], "also": "닭개장"},
+{"cat": "soup", "name": "육개장", "memo": "", "links": [["대파로 끓이는 육개장", "https://youtube.com/shorts/IjoWkTrLLg8", "김진순 점심시간", "", "냉장고에 대파 있나요???"], ["속이 뜨끈한 육개장", "https://youtube.com/shorts/KKvZDs4lBMo", "마마조", "", "🥘속이 뜨끈해지는 육개장! 이 레시피만 기억하세요!"]], "also": ""},
+{"cat": "soup", "name": "닭곰탕", "memo": "", "links": [["마요네즈 첨가", "https://www.instagram.com/reel/Da5TOkQuklL/"], ["", "https://www.instagram.com/reel/DTKPSL4kb0N/"]], "also": ""},
+{"cat": "soup", "name": "닭한마리", "memo": "", "links": [["내 인생 닭한마리", "https://youtube.com/shorts/vN_M6SfNxrc", "다빈테이블", "", "내 인생 닭한마리 레시피!!🤎🍗"], ["사 먹을 필요 없는 홈 레시피", "https://youtube.com/shorts/No39Si7auGk", "마마조", "", "🐔닭 한마리 홈 레시피! 사 먹을 필요 없어요!"]], "also": ""},
+{"cat": "soup", "name": "소고기 국밥", "memo": "", "links": [["", "https://www.instagram.com/reel/DVU6Hz4kd4O/"]], "also": ""},
+{"cat": "soup", "name": "애호박국밥", "memo": "", "links": [["", "https://naver.me/5KqrLHiV"]], "also": ""},
+{"cat": "soup", "name": "콩나물국밥", "memo": "", "links": [["10분 완성 전주식", "https://youtube.com/shorts/c18_hXbYLSs", "김진순 점심시간", "", "아침에 10분이면 충분해요! 전주식 콩나물국밥💛"]], "also": ""},
+{"cat": "soup", "name": "콩나물국", "memo": "", "links": [["매운 음식점 콩나물국", "https://youtube.com/shorts/-u9NMKdEkcU", "킴서울", "", "매운 음식점에서 주면 음식 나오기 전에 다 먹고 리필하는  시원한 콩나물국🤩"]], "also": ""},
+{"cat": "soup", "name": "황태국", "memo": "", "links": [["할머니 시골집 비법", "https://youtube.com/shorts/HK4qfaIRgtg", "김진순 점심시간", "국간장 5 : 참치액 5", "할머니가 직접 전수 해준, 시골집 황태국 레시피✨"]], "also": "북엇국"},
+{"cat": "soup", "name": "얼갈이 배추국", "memo": "", "links": [["", "https://www.instagram.com/reel/DdfbqAkSn-U/"]], "also": ""},
+{"cat": "soup", "name": "들깨버섯탕", "memo": "", "links": [["", "https://naver.me/FE3gNjP0"]], "also": ""},
+{"cat": "soup", "name": "묵사발", "memo": "", "links": [["냉면 육수 안 쓰는 묵사발", "https://youtube.com/shorts/rOgnKu5HgO4", "킴서울", "", "냉면육수 사용 안 한 묵사발"]], "also": "도토리묵"},
+{"cat": "rice", "name": "볶음밥", "memo": "", "links": [["일본 셰프의 볶음밥", "https://youtu.be/0loSYanxAfE", "SAMUKICHI", "", "STOP Ruining Fried Rice ❌ Do THIS for Perfectly Fluffy Fried Rice Every Time! ✅ | Japanese Chef"], ["", "https://www.instagram.com/reel/DcdJ4oZpSXd/"]], "also": ""},
+{"cat": "rice", "name": "버섯 볶음밥", "memo": "", "links": [["", "https://www.instagram.com/reel/DUu26cdEW0D/"]], "also": ""},
+{"cat": "rice", "name": "나시고랭", "memo": "", "links": [["", "https://www.instagram.com/reel/DRhF3MWk0V8/"]], "also": "볶음밥"},
+{"cat": "rice", "name": "팽이버섯 계란덮밥", "memo": "", "links": [["", "https://www.instagram.com/reel/DglvtvKzh-X/"]], "also": "달걀"},
+{"cat": "rice", "name": "닭다리살 덮밥", "memo": "", "links": [["", "https://www.instagram.com/p/DT-GuYUAUAQ/"]], "also": ""},
+{"cat": "rice", "name": "유부초밥", "memo": "", "links": [["호텔 셰프의 유부초밥", "https://youtu.be/5DUsppH-Q0k", "오늘한입", "", "초보도 유부초밥 만들 때 이것만 알면 고수 됩니다~! 특급호텔 한식당에서 제가 직접 만들었습니다 유부초밥 2인분 집밥 요리레시피"], ["참치마요 유부초밥", "https://youtube.com/shorts/R6laORf7hr4", "오메추", "", "간단하고 맛있는 참치마요 유부초밥"], ["오이크래미 유부초밥", "https://youtube.com/shorts/dUNs2u9kRso", "나미 홈쿡", "", "💟오이크래미 유부초밥💟유부초밥을 💕더 맛있게 먹는 방법💓#나미집밥#오이크래미#유부초밥#쉬운레시피#간단레시피#오늘도요리#자취요리#요리"]], "also": ""},
+{"cat": "rice", "name": "라면밥", "memo": "", "links": [["나는 자연인이다 라면밥", "https://youtube.com/shorts/Im0fuEfAGmo", "수산탐정", "", "나는 자연인이다 라면밥 레시피가 역주행 중인 이유"]], "also": ""},
+{"cat": "rice", "name": "치킨 카레", "memo": "", "links": [["", "https://www.instagram.com/reel/Dev-yg0P76e/"]], "also": "닭"},
+{"cat": "noodle", "name": "비빔국수", "memo": "", "links": [["", "https://www.instagram.com/reel/Dd54CRHMWwg/"], ["", "https://www.instagram.com/reel/DSm8JjhE1wk/"], ["", "https://www.instagram.com/p/DVI7VBREknr/"], ["황금레시피 양념", "https://youtu.be/rYcDmaqne6w", "첫째아들", "", "비빔국수만 수백번 삶아봤습니다! 비빔국수에 \"이걸\" 꼭 넣어보세요~! / 비빔국수 만들기, 비빔국수 양념, 비빔국수 황금레시피"]], "also": ""},
+{"cat": "noodle", "name": "참치 비빔국수", "memo": "", "links": [["", "https://naver.me/FjCvbpWV"]], "also": ""},
+{"cat": "noodle", "name": "참치 비빔면", "memo": "", "links": [["", "https://www.instagram.com/reel/DLHzVehz-8c/"]], "also": ""},
+{"cat": "noodle", "name": "간장비빔국수", "memo": "", "links": [["인생 간장국수", "https://youtube.com/shorts/bI0ceoR9TtQ", "살림팝", "", "인생간장국수"]], "also": ""},
+{"cat": "noodle", "name": "메밀 막국수", "memo": "", "links": [["", "https://naver.me/xenr4ULD", "", "고추장 버전 (메밀, 소면, 칼국수)"]], "also": ""},
+{"cat": "noodle", "name": "쫄면", "memo": "", "links": [["", "https://www.instagram.com/reel/DXbY-sokvW4/"]], "also": ""},
+{"cat": "noodle", "name": "볶음라면", "memo": "", "links": [["중국집 사장님 비법", "https://youtube.com/shorts/fzy1Gi5j2l8", "김진순 점심시간", "", "중국집 사장님이 알려준, 볶음라면 레시피! 🍜🔥"]], "also": "라면"},
+{"cat": "noodle", "name": "냉면", "memo": "", "links": [["2천 원 냉면 제품", "https://youtube.com/shorts/sGy7vMFRBLU", "모여라 친구들", "물, 비빔, 만두 제품", "2,000원에 전부 털린 냉면"], ["\"아니 이게 되네?\" 냉면", "https://youtube.com/shorts/yXKOCthwOfU", "킴서울", "", "아니 이게 되네?"], ["안 믿기는 맛, 물냉면", "https://youtu.be/RsZu8iTLPjE", "마싯군 썰맨", "", "저도 처음엔 이 냉면 맛을 믿지 않았어요"]], "also": "비빔냉면"},
+{"cat": "noodle", "name": "냉모밀", "memo": "", "links": [["", "https://naver.me/F2ntYAJL"]], "also": "메밀"},
+{"cat": "noodle", "name": "잔치국수", "memo": "", "links": [["멸치 육수 없이 5분 잔치국수", "https://youtu.be/NGDdCmJab5Y", "김대석 셰프TV", "", "멸치로 육수 내지마세요 \"이것\"으로 잔치국수 5분이면 뚝딱!"]], "also": ""},
+{"cat": "noodle", "name": "초간단 멸치국수", "memo": "", "links": [["육수팩 없이 3분 할머니국수", "https://youtube.com/shorts/w6H6ri1JcXk", "도다이", "", "육수팩 없이 딱 3분 할머니국수"]], "also": ""},
+{"cat": "noodle", "name": "바지락 칼국수", "memo": "", "links": [["라면만큼 쉬운 칼국수", "https://youtube.com/shorts/2Jc77IWXpx4", "맛있다 그리드", "육수: 맛소금, 다시다, 참치액, 간장", "칼국수 이렇게 따라하면 라면만큼 쉬워요!"]], "also": "조개"},
+{"cat": "noodle", "name": "등촌칼국수", "memo": "", "links": [["", "https://www.instagram.com/reel/DWiz0P8E7Mg/"]], "also": ""},
+{"cat": "pasta", "name": "투움바 파스타", "memo": "", "links": [["아웃백 버전, 원팬", "https://youtube.com/shorts/C3ZEHdDhHVs", "한끼요", "생크림 없이 우유만, 굴소스, 참치액, 고춧가루, 케첩, 버터, 치즈", "초간단 레시피로 집구석 아웃백! ‘원팬투움바파스타’"], ["아웃백 버전", "https://www.instagram.com/reel/DU4slXSkm6t/"], ["", "https://www.instagram.com/reel/DS9MWRvDxCs/"]], "also": "툼바"},
+{"cat": "pasta", "name": "우삼겹 들깨 파스타", "memo": "", "links": [["", "https://www.instagram.com/reel/DbA4ejNBAHk/"]], "also": ""},
+{"cat": "pasta", "name": "양송이 파스타", "memo": "", "links": [["", "https://www.instagram.com/reel/DTrtm-Pjf52/"]], "also": "버섯"},
+{"cat": "pasta", "name": "짬뽕 파스타", "memo": "", "links": [["", "https://www.instagram.com/reel/DeHCe5_yamO/"]], "also": ""},
+{"cat": "pasta", "name": "오일 파스타", "memo": "", "links": [["", "https://www.instagram.com/reel/DXPSWxviXNo/"]], "also": "알리오올리오"},
+{"cat": "pasta", "name": "참치 크림 파스타", "memo": "", "links": [["참치캔 화이트 파스타", "https://youtu.be/bsRuR4OZ25Q", "준스 비스트로", "", "진짜, 압도적 화이트 파스타 : (충격공개) 입에서 녹아내리는 차원이 다른 참치캔 요리!"]], "also": ""},
+{"cat": "pasta", "name": "계란 파스타", "memo": "", "links": [["", "https://youtu.be/65mDuv4nsQY"]], "also": "달걀"},
+{"cat": "pasta", "name": "갈릭 누들", "memo": "", "links": [["", "https://www.instagram.com/reel/DVQwM2_Elns/"]], "also": "마늘"},
+{"cat": "pasta", "name": "크림 수프", "memo": "", "links": [["", "https://youtu.be/fYGAed66_YI"]], "also": "스프"},
+{"cat": "pasta", "name": "양송이 수프", "memo": "", "links": [["유지만의 양송이 수프", "https://youtube.com/shorts/aFfYo2Z47jM", "유지만", "", "없으면 없을수록 맛있는 음식"]], "also": "스프 버섯"},
+{"cat": "pasta", "name": "코울슬로", "memo": "", "links": [["", "https://www.instagram.com/reel/DWP9Q-4B7iY/"], ["초간단 코울슬로", "https://youtu.be/2BvBrecFJS0", "정호영", "", "이젠 사먹지 마세요~ 초간단 코울슬로 레시피 공개합니다!"]], "also": "코슬로 코우슬로 양배추 샐러드"},
+{"cat": "pasta", "name": "연근 샐러드", "memo": "", "links": [["", "https://youtu.be/vRY411fs690"]], "also": ""},
+{"cat": "chinese", "name": "짜장면", "memo": "", "links": [["이연복 중국집 짜장면", "https://youtu.be/tQUTkWfHdO8", "이연복의 복주머니", "", "[이연복] 중국집 짜장면"], ["11일간 맛 흉내내기", "https://youtu.be/odiJw4yg3yw", "이곤 머지", "파는 짜장면 맛을 최대한 흉내 내는 과정. 핵심은 생강이고, 이연복 레시피로 마무리됨", "11일 동안 짜장면 만들면 벌어지는 일"], ["미담채 분말 유니짜장", "https://youtu.be/wkSDwjJAffI", "아하부장", "", "[초간단 5분] 그동안의 짜장 레시피는 다 잊으세요 드디어 짜장분말로 중국집 유니짜장 100% 따라잡기"], ["errrmat 채널 (영상 아님)", "https://youtube.com/@errrmat"]], "also": "자장면"},
+{"cat": "chinese", "name": "짜파게티 간짜장", "memo": "", "links": [["", "https://www.instagram.com/reel/DUxOhBYEnW3/"]], "also": ""},
+{"cat": "chinese", "name": "짜장 양념", "memo": "", "links": [["", "https://www.instagram.com/reel/DXfo__vyUTk/"]], "also": "소스"},
+{"cat": "chinese", "name": "짬뽕", "memo": "", "links": [["고기 짬뽕", "https://youtu.be/-Dr6TGUSUTg"], ["이연복 셰프 굴짬뽕", "https://youtube.com/shorts/r8rGj8JzoFk", "따라해봄", "", "이연복셰프님 굴짬뽕 ( 해장미쳤어요 )"], ["차돌짬뽕", "https://www.instagram.com/reel/DOOJfqygero/"], ["비공개로 바뀐 영상", "https://youtu.be/RQoaS7dcLuw"], ["불맛 짬뽕 비밀 3가지", "https://youtu.be/HxbF14ym9DE", "아하부장", "", "불맛 짬뽕 만들기, 전문점 짬뽕의 3가지 핵심비밀"], ["", "https://www.instagram.com/reel/DVuQu1rE9do/"]], "also": ""},
+{"cat": "chinese", "name": "탕수육", "memo": "", "links": [["", "https://www.instagram.com/p/DcNzzsLI6ZV/?img_index=7"]], "also": "돼지고기"},
+{"cat": "chinese", "name": "고추잡채", "memo": "", "links": [["사 먹을 필요 없는 고추잡채", "https://youtube.com/shorts/GEiai4uh45E", "킴서울", "", "Food you don't have to buy #Gochujapchae"]], "also": ""},
+{"cat": "chinese", "name": "중쉐프", "memo": "", "links": [["", "https://youtu.be/kVq-TorG7ds"]], "also": ""},
+{"cat": "side", "name": "오이무침", "memo": "", "links": [["이자카야 스타일", "https://www.instagram.com/reel/DeLu4LpN6cK/"], ["반찬가게 대신 만드는 맛", "https://youtube.com/shorts/xPn33MLnBoc", "루다 테이블", "", "요즘 이거 먹느라 반찬가게 안 가요!"], ["한정식집 오이무침 비결", "https://youtube.com/shorts/Lq4TMmzCxc4", "집순키친", "", "한정식집 오이무침 비결이 뭘까?"]], "also": ""},
+{"cat": "side", "name": "오이지무침", "memo": "", "links": [["", "https://www.instagram.com/reel/DZCL025PxiM/"]], "also": "오이지 무침"},
+{"cat": "side", "name": "시금치무침", "memo": "", "links": [["", "https://www.instagram.com/reel/DV8NVR8CJAq/"]], "also": "시금치 나물"},
+{"cat": "side", "name": "숙주나물무침", "memo": "", "links": [["", "https://www.instagram.com/reel/DYwV4G1ouQF/"]], "also": "숙주나물 무침"},
+{"cat": "side", "name": "콩나물무침", "memo": "", "links": [["황금비율 콩나물무침", "https://youtube.com/shorts/m3oiihEGjf8", "살림팝", "", "황금비율 콩나물무침"]], "also": "콩나물 무침"},
+{"cat": "side", "name": "가지볶음", "memo": "", "links": [["쫄깃하게 볶는 꿀팁", "https://youtube.com/shorts/n0MDeWyh2kw", "김진순 점심시간", "", "가지볶음, 쫄깃하게 볶는 2가지 꿀팁!🥇✨"], ["잡채 같은 가지잡채", "https://youtube.com/shorts/-BWKvqIXBSE", "김진순 점심시간", "", "잡채보다 맛있는, 가지잡채 레시피‼️"]], "also": ""},
+{"cat": "side", "name": "알배추볶음", "memo": "", "links": [["", "https://naver.me/FDG5OIku"], ["", "https://youtu.be/ZYaXo3TZzkk"]], "also": "알배추 볶음"},
+{"cat": "side", "name": "버터 표고버섯볶음", "memo": "", "links": [["살 안 찌는 야식", "https://youtube.com/shorts/hPLNKbPNxac", "김진순 점심시간", "", "살 안찌는 야식, 알려드릴게요!"]], "also": "표고버섯 볶음"},
+{"cat": "side", "name": "어묵볶음", "memo": "", "links": [["반찬가게 인기 1위", "https://youtube.com/shorts/wyPm621Q0TE", "자취요리신", "", "반찬가게에서 가장 많이 팔림"], ["기사식당 스타일", "https://youtube.com/shorts/AG73JYvM7D0", "김진순 점심시간", "숫자 10만 기억하면 되는 양념", "숫자 10만 기억하면, 기사식당 스타일 어묵볶음 간단해요👏👏"]], "also": "오뎅"},
+{"cat": "side", "name": "진미채", "memo": "", "links": [["삭제된 영상", "https://youtube.com/shorts/_mHoKOYoqec"]], "also": "오징어채"},
+{"cat": "side", "name": "잡채", "memo": "", "links": [["", "https://www.instagram.com/reel/DPTs_nRk5c_/"]], "also": "당면"},
+{"cat": "egg", "name": "계란말이", "memo": "", "links": [["", "https://naver.me/G1mzHFj9"]], "also": "달걀말이"},
+{"cat": "egg", "name": "반숙 계란", "memo": "", "links": [["", "https://www.instagram.com/reel/DZzlJjgh87i/"]], "also": "달걀 삶기"},
+{"cat": "egg", "name": "감동란", "memo": "", "links": [["만드는 꿀팁 3가지", "https://youtube.com/shorts/W6_qyUZhJxQ", "유지남자", "", "감동란 만드는 꿀팁 3가지"], ["껍질째 만드는 감동란", "https://youtube.com/shorts/qJryf3BZ1RA", "애리부엌", "", "요리 52탄 감동란(껍질째)"]], "also": "계란 달걀"},
+{"cat": "egg", "name": "수란", "memo": "", "links": [["10분에 4~5개 한꺼번에", "https://youtu.be/RwUYy0PSewk", "뚝딱", "", "아침식사로 딱! 10분이면 수란 4~5개 한꺼번에 만들 수 있어요."]], "also": "계란 달걀"},
+{"cat": "snack", "name": "떡볶이", "memo": "", "links": [["양념 간단한 떡볶이", "https://youtube.com/shorts/V-P2wMRbqCw", "쿡잇파파", "포인트: 떡을 물에 충분히 불려야 함", "진짜 최고의 떡볶이... 양념 이게 전분데 이맛 실화임?"], ["\"맛없으면 욕하세요\"", "https://youtube.com/shorts/I7HTrRSKzcA", "킴서울", "", "이거 맛없으면 저를 욕하세요"], ["멸치육수 없는 떡볶이", "https://youtu.be/roA-HHX9-GU", "윤이련", "멸치육수와 다진 마늘을 넣지 않음", "떡볶이에 제발 멸치육수나 다진마늘 이런거 넣지마세요~ 떡볶이 만드는법"], ["6년 연구한 떡볶이", "https://youtu.be/g6K87STXV-k", "쿡잇파파", "", "6년을 갈아 넣은 떡볶이 양념에 저희 딸이 접시까지 핥아 먹고 있네요. 한번 달려 보입시다~"]], "also": ""},
+{"cat": "snack", "name": "야채전", "memo": "", "links": [["10배 맛있게 부치는 법", "https://youtube.com/shorts/GafUC84O6U0", "정스케이푸드", "", "야채전, 그냥 부치지 마세요! 이렇게 하면 10배 맛있어요 ✨#shorts"]], "also": "부침개"},
+{"cat": "snack", "name": "라이스페퍼 야채전", "memo": "", "links": [["밀가루 없이 바삭한 술안주", "https://youtube.com/shorts/izFK0yvJw6k", "미니워니쿡", "", "바삭바삭 노밀가루 라이스페이퍼 야채전 술안주 만들기 #술안주 #요리 #레시피 #shorts"]], "also": ""},
+{"cat": "snack", "name": "라이스페퍼 계란전", "memo": "", "links": [["라이스페이퍼에 계란 올리기", "https://youtube.com/shorts/9SCX2ioyG4w", "퇴근후살림", "", "라이스페이퍼에 계란을 올려봤더니?!🍳"]], "also": "달걀"},
+{"cat": "snack", "name": "반짱느엉", "memo": "", "links": [["호치민 길거리 영상", "https://youtu.be/-4eh6FWaPHQ", "푸디보이", "", "반짱느엉 / Bánh Tráng Nướng - Vietnamese Street Food / 호치민 아시아나 푸드타운"]], "also": "베트남 라이스페이퍼"},
+{"cat": "sauce", "name": "쌈장", "memo": "", "links": [["", "https://www.instagram.com/reel/DXRbHyvy6IG/"], ["", "https://www.instagram.com/reel/DSHb7fWk-7C/"]], "also": ""},
+{"cat": "sauce", "name": "고기쌈장 소스", "memo": "", "links": [["", "https://www.instagram.com/reel/DM7qVLsTUNE/"]], "also": ""},
+{"cat": "sauce", "name": "고기 소스", "memo": "", "links": [["", "https://www.instagram.com/reel/DRBWdSVEsDe/"]], "also": ""},
+{"cat": "sauce", "name": "비빔장", "memo": "", "links": [["", "https://naver.me/G7CDmoIc"]], "also": "비빔국수"},
+{"cat": "etc", "name": "양배추 건강식", "memo": "", "links": [["양배추 요리 3가지", "https://youtu.be/GRjWwG7zZCM", "강쉪", "", "🥇100만🥇이 방법, 양배추 농장 사장님 아니었으면 평생 몰랐을 뻔했어요!👍👍 이렇게 먹으면 몸속 독소가 빠지고 내장지방이 순식간에 사라져요. 양배추 요리 3가지 강쉪"]], "also": ""},
+{"cat": "etc", "name": "당뇨·고혈압·항암 식단", "memo": "", "links": [["양배추·당근 식단", "https://youtu.be/m8b5b00ImfU", "지식한상", "임상진 셰프", "양배추 당근 이렇게 먹었더니 당뇨 고혈압 항암에 최고에요! 뱃살은 너무 빠져 고민입니다 (임상진 셰프 통합본)"]], "also": "건강식"},
+{"cat": "etc", "name": "간단 요리", "memo": "", "links": [["맞벌이 15분 집밥 5가지", "https://youtu.be/QgVW-Wptr8g", "별주부", "", "맞벌이 부부의 식비절약하는 일등공신 15분 집밥 5가지 part.1ㅣ원팬파스타ㅣ닭다리살구이ㅣ스텐팬요리ㅣ짬봉ㅣ순두부찌개ㅣ제육볶음"]], "also": ""}
+];
+// 분류와 요리는 늘 가나다순으로 보여준다. 새 요리는 위 목록 아무 데나 넣어도 된다
+const ko=new Intl.Collator('ko').compare;
+CATS.sort((a,b)=>ko(a[1],b[1]));RECIPES.sort((a,b)=>ko(a.name,b.name));
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const norm=s=>s.toLowerCase().normalize('NFC').replace(/\s/g,'');
+const cho=s=>[...s].map(c=>{const n=c.charCodeAt(0)-44032;return n>=0&&n<11172?CHO[Math.floor(n/588)]:c}).join('');
+const site=u=>/\/shorts\//.test(u)?'쇼츠':/youtu/.test(u)?'유튜브':/instagram/.test(u)?'인스타':/naver/.test(u)?'네이버':/daum/.test(u)?'다음 카페':'웹';
+const label=Object.fromEntries(CATS);
+for(const r of RECIPES){r.text=norm([r.name,r.also,r.memo,label[r.cat],...r.links.flatMap(l=>[l[0],l[2]||'',l[3]||'',l[4]||''])].join('|'));r.cho=cho(norm([r.name,...r.links.map(l=>l[0])].join('|')))}
+// 제목을 확인하지 못한 링크는 출처로 부르고, 한 요리에 둘 이상일 때만 번호를 붙인다
+const blank=(r,i)=>{const k=site(r.links[i][1]),a=r.links.filter(l=>!l[0]&&site(l[1])===k);return `${k} 레시피${a.length>1?' '+(a.indexOf(r.links[i])+1):''}`};
+// 메모가 있는 레시피만 메모 버튼이 붙고 누르면 펼쳐진다. 오른쪽 출처만 영상으로 연결된다. 검색어가 메모에 걸리면 처음부터 펼친다
+let words=[],no=0,cur='';
+const row=(title,m,src)=>{
+  const id='m'+no++,open=!!m&&words.some(w=>w&&norm(m).includes(w));
+  if(!m)return `<li><div><b>${esc(title)}</b>${src}</div></li>`;
+  return `<li><div><button type="button" aria-expanded="${open}" aria-controls="${id}"><b>${esc(title)}</b><i>메모</i></button>${src}</div><section id="${id}"${open?'':' hidden'}><p>${esc(m)}</p></section></li>`};
+const card=r=>`<li><h3>${esc(r.name)}</h3><ul>${r.links.map(([t,u,ch,m],i)=>{const n=t||blank(r,i),s=ch||site(u);return row(n,m,`<a href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(`${r.name} ${n}, ${s}에서 보기`)}">${esc(s)}</a>`)}).join('')}${r.memo?row('어느 레시피 것인지 모르는 메모',r.memo,''):''}</ul></li>`;
+// 말하듯 적은 문장에서 요리 이름·재료·분류만 골라낸다
+const VERB=/^(열어|보여|찾아|찾을|알려|틀어|재생|검색|띄워|펼쳐|골라|추천|가르쳐|꺼내|해줘|해주|줘|주세|줄래|주라|볼래|보고|보자|봐|있어|있나|있니|있을|있는|없어|없나|먹고|먹을|먹자|먹는|싶|만드|만들|끓이는|해먹|하는|할까|할래|하고싶)/;
+const FILL=new Set('좀 그 저 나 음 어 자 이제 오늘 지금 여기 거기서 뭐 뭐가 뭐야 무슨 어떻게 어떤 방법 법 레시피 레시피들 요리 요리들 요리법 메뉴 음식 영상 동영상 링크 관련 관련된 종류 들어간 들어가는 넣은 넣는 전부 모두 다 전체 목록 한번 하나 거 것 걸 게 건 내가 우리 클로드'.split(' '));
+const ALL=/^(전체|전부|모두|다|처음|처음으로|목록|취소|지워|지워줘|초기화)$/;
+const PART=/(으로|이랑|하고|에서|이나|로|을|를|이|가|은|는|의|도|만|에|랑|과|와|나|들|용|꺼|거|요)$/;
+const HARD=/(말고|빼고|제외|없이|아닌|안 )/;
+const forms=w=>{const a=[w];while(PART.test(w)&&w.replace(PART,'')){w=w.replace(PART,'');a.push(w)}return a};
+const has=w=>RECIPES.some(r=>r.text.includes(w));
+const all=ws=>RECIPES.filter(r=>ws.every(w=>r.text.includes(w)));
+const NAMES=new Map;RECIPES.forEach(r=>[r.name,...r.also.split(' ')].map(norm).filter(n=>n.length>1).forEach(n=>NAMES.set(n,[...(NAMES.get(n)||[]),r])));
+const parse=s=>{
+  const raw=s.replace(/[.,!?~"']/g,' ').split(/\s+/).filter(Boolean),drop=w=>VERB.test(w)||forms(w).some(f=>FILL.has(f));
+  const core=raw.filter(w=>NAMES.has(norm(w))||!drop(w)),ws=core.map(norm);
+  if(!ws.length)return {ws:[],hit:raw.some(w=>ALL.test(w))?RECIPES:[],every:raw.some(w=>ALL.test(w))};
+  if(!HARD.test(s+' ')){
+    const best=ws.map(w=>forms(w).find(has)||w),hit=all(best);
+    if(hit.length)return {ws:best,hit};
+    const set=new Set;
+    for(let i=0;i<ws.length;i++)for(let n=3;n;n--)if(i+n<=ws.length)for(const f of forms(ws.slice(i,i+n).join('')))NAMES.get(f)?.forEach(r=>set.add(r));
+    if(set.size)return {ws:[],hit:[...set]};
+  }
+  return {ws:[],hit:[]};
+};
+const find=s=>{
+  const ws=s.split(/\s+/).filter(Boolean).map(norm);
+  const hit=RECIPES.filter(r=>ws.every(w=>r.text.includes(w)||(/^[ㄱ-ㅎ]+$/.test(w)&&r.cho.includes(w))));
+  return hit.length?{ws,hit}:parse(s);
+};
+const draw=()=>{
+  const s=$('q').value.trim(),f=s?find(s):null;
+  // 검색어가 있으면 분류와 상관없이 전체에서 찾는다.
+  const hit=f?f.hit:RECIPES.filter(r=>!cur||r.cat===cur);
+  words=!f?[]:f.ws.length?f.ws:[''];
+  $('cats').innerHTML=[...CATS,['','전체']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('');
+  // 처음 화면에서는 개수를 숨기고, 분류나 검색으로 좁혔을 때만 보여준다
+  $('n').textContent=words.length||cur?`요리 ${hit.length}개`:'';
+  $('out').innerHTML=CATS.map(([k,t])=>{const a=hit.filter(r=>r.cat===k);return a.length?`<section><h2>${t}</h2><ul class="dishes">${a.map(card).join('')}</ul></section>`:''}).join('')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
+};
+$('q').addEventListener('input',()=>{say('');draw()});
+// 배너가 화면 밖으로 나가면 검색창 옆에 맨 위로 버튼을 보인다
+addEventListener('scroll',()=>{$('top').hidden=scrollY<document.querySelector('header').offsetHeight},{passive:true});
+$('top').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){$('q').blur();$('none')||open($('q').value)}});
+$('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=$(b.getAttribute('aria-controls'));p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)});
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');cur=b.dataset.k;$('q').value='';draw();document.querySelector(`#cats [data-k="${cur}"]`).focus()}});
+draw();
+
+const say=t=>$('say').textContent=t;
+// 찾은 요리가 하나면(열어줘라고 하면 셋까지) 메모를 바로 펼친다
+const open=s=>{
+  const d=document.querySelectorAll('.dishes>li').length;
+  if(d===1||(d<=3&&/열어|펼쳐|틀어/.test(s)))document.querySelectorAll('.dishes button[aria-expanded=false]').forEach(b=>b.click());
+  if(d&&d<=3&&/열어|틀어|재생|영상/.test(s))say('영상은 오른쪽 출처를 누르면 열려요.');
+};
+}
+</script></body></html>
