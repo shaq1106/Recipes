@@ -37,8 +37,9 @@ nav button{border:0;background:none;font:inherit;cursor:pointer;display:flex;ali
 nav button:hover{color:var(--ink);background:var(--memo)}
 nav button[aria-pressed=true]{background:light-dark(#8a2f3b,#9c3c47);color:#fff}
 :focus-visible{outline:2px solid #d98a6a;outline-offset:2px}
-section{padding-top:44px}
-h2{font-size:30px;padding-bottom:14px;border-bottom:1px solid var(--ink)}
+section{padding-top:32px}
+h2{font:400 15px/1.4 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:0;color:var(--soft);padding-bottom:6px;border-bottom:1px solid var(--soft)}
+section.one{padding-top:8px}
 ul{list-style:none;margin:0;padding:0}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:44px}
 .dishes>li{padding:18px 0 12px;border-bottom:1px solid var(--line)}
@@ -64,7 +65,7 @@ footer{height:64px}
 @media(max-width:600px){header .in{min-height:132px;padding-block:20px}h1{font-size:clamp(25px,7.2vw,30px)}header p{display:none}header img{width:100%;right:-11%}
 nav{display:grid;grid-template-columns:repeat(5,auto);gap:2px 0;padding-block:10px 0;margin-inline:-10px}nav button{justify-content:center;min-height:42px;padding:0 5px;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em;white-space:nowrap}
 nav .like{grid-column:1/-1;margin:4px 10px 0;min-height:46px;background:var(--memo);font-size:16px}
-main section:first-child{padding-top:18px}}
+main section:first-child{padding-top:14px}main section.one:first-child{padding-top:2px}}
 </style></head><body>
 <header><div class="in"><h1>우리집 레시피북</h1><p>요리 이름이나 재료, 초성으로 찾아보세요. 오른쪽 출처를 누르면 영상이 열려요.</p>
 <img src="galbi.jpg" alt="김이 오르는 갈비찜"></div></header>
@@ -269,14 +270,14 @@ const find=s=>{
 };
 const count=()=>{$('n').textContent=likes.size?`레시피 ${RECIPES.flatMap(r=>r.links).filter(l=>likes.has(key(l[1]))).length}개`:''};
 const draw=()=>{
-  const s=$('q').value.trim(),f=s?find(s):null,only=!s&&cur==='like';
+  const s=$('q').value.trim(),f=s?find(s):null,only=!s&&cur==='like',one=!s&&cur&&!only; // 분류 하나를 고르면 버튼 색으로 보이므로 제목을 또 적지 않는다
   // 검색어가 있으면 분류와 상관없이 전체에서 찾는다.
   const hit=(f?f.hit:RECIPES.filter(r=>only?r.links.some(l=>likes.has(key(l[1]))):!cur||r.cat===cur));
   words=!f?[]:f.ws.length?f.ws:[''];
   $('cats').innerHTML=[...CATS,['','전체']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('')+(LIKE?`<button type="button" class="like" data-k="like" aria-pressed="${only}">${HEART}좋아요한 레시피</button>`:'');
   // 처음 화면에서는 개수를 숨기고, 분류나 검색으로 좁혔을 때만 보여준다
   $('n').textContent=words.length||cur?`요리 ${hit.length}개`:'';if(only)count();
-  $('out').innerHTML=CATS.map(([k,t])=>{const a=hit.filter(r=>r.cat===k);return a.length?`<section><h2>${t}</h2><ul class="dishes">${a.map(r=>card(r,only)).join('')}</ul></section>`:''}).join('')||(only?'<div id="none"><p>맛있었던 레시피의 하트를 눌러 보세요. 여기에 모아 둘게요.</p></div>':'')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
+  $('out').innerHTML=CATS.map(([k,t])=>{const a=hit.filter(r=>r.cat===k);return a.length?`<section${one?` class="one" aria-label="${t}"`:''}>${one?'':`<h2>${t}</h2>`}<ul class="dishes">${a.map(r=>card(r,only)).join('')}</ul></section>`:''}).join('')||(only?'<div id="none"><p>맛있었던 레시피의 하트를 눌러 보세요. 여기에 모아 둘게요.</p></div>':'')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
 };
 $('q').addEventListener('input',()=>{say('');draw()});
 // 배너가 화면 밖으로 나가면 검색창 옆에 맨 위로 버튼을 보인다
@@ -286,7 +287,7 @@ $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){$('q')
 $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.like)return toggle(b.dataset.like);const p=$(b.getAttribute('aria-controls'));p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)});
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');cur=b.dataset.k==='like'&&cur==='like'&&!$('q').value.trim()?'':b.dataset.k;$('q').value='';draw();document.querySelector(`#cats [data-k="${cur}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
-const VERSION='b094e59d1e';
+const VERSION='6331792835';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
