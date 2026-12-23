@@ -69,7 +69,7 @@ nav button:nth-child(n+11){grid-column:span 5}nav button.like{grid-column:1/-1;m
 main section:first-child{padding-top:14px}main section.one:first-child{padding-top:2px}}
 </style></head><body>
 <header><div class="in"><h1>우리집 레시피북</h1><p>요리 이름이나 재료, 초성으로 찾아보세요. 오른쪽 출처를 누르면 영상이 열려요.</p>
-<img id="hero" alt=""><script>{const P=[["galbi.jpg", "김이 오르는 갈비찜", "-11%", "70%", "70%", "100%", 46, "0%"], ["pasta.jpg", "새우와 홍합을 올린 해물 파스타", "-11%", "70%", "60%", "100%", 56, "0%"], ["sushi.jpg", "초밥과 라멘 한 상", "0%", "60%", "60%", "89%", 46, "0%"], ["chinese.jpg", "전복과 새우를 올린 중식 한 상", "-21%", "40%", "35%", "100%", 50, "-20%"]],K='recipes-photo';
+<img id="hero" alt=""><script>{const P=[["galbi.jpg", "김이 오르는 갈비찜", "-11%", "70%", "70%", "100%", 46, "0%"], ["pasta.jpg", "새우와 홍합을 올린 해물 파스타", "-11%", "70%", "60%", "100%", 56, "0%"], ["sushi.jpg", "초밥과 라멘 한 상", "0%", "60%", "60%", "89%", 46, "0%"], ["chinese.jpg", "전복과 새우를 올린 중식 한 상", "-21%", "40%", "35%", "100%", 50, "-20%"], ["kimchi.jpg", "보글보글 끓는 김치찌개와 솥밥", "-4%", "35%", "40%", "93%", 52, "0%"]],K='recipes-photo';
 let last=-1,keep=false;try{last=P.findIndex(p=>p[0]===localStorage.getItem(K));keep=!!sessionStorage.getItem(K);sessionStorage.removeItem(K)}catch{}
 const a=P.map((_,i)=>i).filter(i=>i!==last),p=P[keep&&last>=0?last:a[Math.floor(Math.random()*a.length)]],h=document.getElementById('hero');
 h.style.cssText=`--x:${p[2]};--y:${p[3]};--Y:${p[4]};--w:${p[5]};--m:${p[6]}%;--X:${p[7]}`;h.alt=p[1];h.src=p[0];try{localStorage.setItem(K,p[0])}catch{}}</script></div></header>
@@ -296,7 +296,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='10ddd447d4';
+const VERSION='882a7fbd64';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
