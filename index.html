@@ -270,14 +270,14 @@ const find=s=>{
 };
 const count=()=>{$('n').textContent=likes.size?`레시피 ${RECIPES.flatMap(r=>r.links).filter(l=>likes.has(key(l[1]))).length}개`:''};
 const draw=()=>{
-  const s=$('q').value.trim(),f=s?find(s):null,only=!s&&cur==='like',one=!s&&cur&&!only; // 분류 하나를 고르면 버튼 색으로 보이므로 제목을 또 적지 않는다
+  const s=$('q').value.trim(),f=s?find(s):null,only=!s&&cur==='like',one=!s&&!only; // 처음 화면과 분류를 고른 화면은 구분 제목 없이 이름순으로 한 번에 보여준다
   // 검색어가 있으면 분류와 상관없이 전체에서 찾는다.
   const hit=(f?f.hit:RECIPES.filter(r=>only?r.links.some(l=>likes.has(key(l[1]))):!cur||r.cat===cur));
   words=!f?[]:f.ws.length?f.ws:[''];
   $('cats').innerHTML=CATS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('')+(LIKE?`<button type="button" class="like" data-k="like" aria-pressed="${only}">${HEART}좋아요한 레시피</button>`:'');
   // 처음 화면에서는 개수를 숨기고, 분류나 검색으로 좁혔을 때만 보여준다
   $('n').textContent=words.length||cur?`요리 ${hit.length}개`:'';if(only)count();
-  $('out').innerHTML=CATS.map(([k,t])=>{const a=hit.filter(r=>r.cat===k);return a.length?`<section${one?` class="one" aria-label="${t}"`:''}>${one?'':`<h2>${t}</h2>`}<ul class="dishes">${a.map(r=>card(r,only)).join('')}</ul></section>`:''}).join('')||(only?'<div id="none" class="mid"><p>맛있었던 레시피의 하트를 눌러 보세요.<br>여기에 모아 둘게요.</p></div>':'')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
+  $('out').innerHTML=(one?[['',label[cur]||'모든 요리']]:CATS).map(([k,t])=>{const a=one?hit:hit.filter(r=>r.cat===k);return a.length?`<section${one?` class="one" aria-label="${t}"`:''}>${one?'':`<h2>${t}</h2>`}<ul class="dishes">${a.map(r=>card(r,only)).join('')}</ul></section>`:''}).join('')||(only?'<div id="none" class="mid"><p>맛있었던 레시피의 하트를 눌러 보세요.<br>여기에 모아 둘게요.</p></div>':'')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
 };
 $('q').addEventListener('input',()=>{say('');draw()});
 // 배너가 화면 밖으로 나가면 검색창 옆에 맨 위로 버튼을 보인다
@@ -288,7 +288,7 @@ $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 // 고른 분류를 한 번 더 누르면 풀리고 모든 요리가 보인다
 $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');const k=b.dataset.k;cur=k===cur&&!$('q').value.trim()?'':k;$('q').value='';draw();document.querySelector(`#cats [data-k="${k}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
-const VERSION='1c63b14a13';
+const VERSION='87dc1aa010';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
