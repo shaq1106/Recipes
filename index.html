@@ -63,8 +63,8 @@ nav .like{gap:7px;color:var(--link)}
 #none{padding:48px 0;font-size:18px}#none p{margin:0 0 16px}#none.mid{text-align:center}
 footer{height:64px}
 @media(max-width:600px){header .in{min-height:132px;padding-block:20px}h1{font-size:clamp(25px,7.2vw,30px)}header p{display:none}header img{width:100%;right:-11%}
-nav{display:grid;grid-template-columns:repeat(5,auto);gap:2px 0;padding-block:10px 0;margin-inline:-10px}nav button{justify-content:center;min-height:42px;padding:0 5px;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em;white-space:nowrap}
-nav .like{grid-column:1/-1;margin:4px 10px 0;min-height:46px;background:var(--memo);font-size:16px}
+nav{display:grid;grid-template-columns:repeat(20,1fr);gap:2px 0;padding-block:10px 0;margin-inline:-10px}nav button{grid-column:span 4;justify-content:center;min-height:42px;padding:0 5px;font-size:clamp(13px,3.85vw,16px);letter-spacing:-.03em;white-space:nowrap}
+nav button:nth-child(n+11){grid-column:span 5}nav button.like{grid-column:1/-1;margin:4px 10px 0;min-height:46px;font-size:16px}nav .like[aria-pressed=false]{background:var(--memo)}
 main section:first-child{padding-top:14px}main section.one:first-child{padding-top:2px}}
 </style></head><body>
 <header><div class="in"><h1>우리집 레시피북</h1><p>요리 이름이나 재료, 초성으로 찾아보세요. 오른쪽 출처를 누르면 영상이 열려요.</p>
@@ -274,7 +274,7 @@ const draw=()=>{
   // 검색어가 있으면 분류와 상관없이 전체에서 찾는다.
   const hit=(f?f.hit:RECIPES.filter(r=>only?r.links.some(l=>likes.has(key(l[1]))):!cur||r.cat===cur));
   words=!f?[]:f.ws.length?f.ws:[''];
-  $('cats').innerHTML=[...CATS,['','전체']].map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('')+(LIKE?`<button type="button" class="like" data-k="like" aria-pressed="${only}">${HEART}좋아요한 레시피</button>`:'');
+  $('cats').innerHTML=CATS.map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${!words.length&&k===cur}">${t}</button>`).join('')+(LIKE?`<button type="button" class="like" data-k="like" aria-pressed="${only}">${HEART}좋아요한 레시피</button>`:'');
   // 처음 화면에서는 개수를 숨기고, 분류나 검색으로 좁혔을 때만 보여준다
   $('n').textContent=words.length||cur?`요리 ${hit.length}개`:'';if(only)count();
   $('out').innerHTML=CATS.map(([k,t])=>{const a=hit.filter(r=>r.cat===k);return a.length?`<section${one?` class="one" aria-label="${t}"`:''}>${one?'':`<h2>${t}</h2>`}<ul class="dishes">${a.map(r=>card(r,only)).join('')}</ul></section>`:''}).join('')||(only?'<div id="none" class="mid"><p>맛있었던 레시피의 하트를 눌러 보세요.<br>여기에 모아 둘게요.</p></div>':'')||`<div id="none"><p>찾는 요리가 없어요.</p><p>요리 이름이나 재료로 찾아보세요.</p></div>`;
@@ -285,9 +285,10 @@ addEventListener('scroll',()=>{$('top').hidden=scrollY<document.querySelector('h
 $('top').addEventListener('click',()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){$('q').blur();$('none')||open($('q').value)}});
 $('out').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.like)return toggle(b.dataset.like);const p=$(b.getAttribute('aria-controls'));p.hidden=!p.hidden;b.setAttribute('aria-expanded',!p.hidden)});
-$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');cur=b.dataset.k==='like'&&cur==='like'&&!$('q').value.trim()?'':b.dataset.k;$('q').value='';draw();document.querySelector(`#cats [data-k="${cur}"]`).focus()}});
+// 고른 분류를 한 번 더 누르면 풀리고 모든 요리가 보인다
+$('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){say('');const k=b.dataset.k;cur=k===cur&&!$('q').value.trim()?'':k;$('q').value='';draw();document.querySelector(`#cats [data-k="${k}"]`).focus()}});
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
-const VERSION='2addfb373f';
+const VERSION='1c63b14a13';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
