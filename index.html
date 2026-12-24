@@ -132,7 +132,7 @@ const RECIPES=[
 {"cat": "soup", "name": "소고기 된장 짜글이", "memo": "", "links": [["", "https://youtu.be/ezStzprMBUE"]], "also": ""},
 {"cat": "soup", "name": "닭계장", "memo": "", "links": [["", "https://www.instagram.com/reel/DhR4rbetTzG/"]], "also": "닭개장"},
 {"cat": "soup", "name": "육개장", "memo": "", "links": [["대파로 끓이는 육개장", "https://youtube.com/shorts/IjoWkTrLLg8", "김진순 점심시간", "", "냉장고에 대파 있나요???"], ["속이 뜨끈한 육개장", "https://youtube.com/shorts/KKvZDs4lBMo", "마마조", "", "🥘속이 뜨끈해지는 육개장! 이 레시피만 기억하세요!"]], "also": ""},
-{"cat": "soup", "name": "닭곰탕", "memo": "", "links": [["마요네즈 첨가", "https://www.instagram.com/reel/Da5TOkQuklL/"], ["", "https://www.instagram.com/reel/DTKPSL4kb0N/"]], "also": ""},
+{"cat": "soup", "name": "닭곰탕", "memo": "", "links": [["마요네즈 첨가", "https://www.instagram.com/reel/Da5TOkQuklL/"], ["", "https://www.instagram.com/reel/DTKPSL4kb0N/"], ["온 가족이 좋아하는 맛", "https://youtube.com/shorts/XpArdyfYDPg", "칼잡이맘", "", "온가족이 좋아하는 닭곰탕 #닭백숙 #닭곰탕 #몸보신"]], "also": "닭백숙"},
 {"cat": "soup", "name": "닭한마리", "memo": "", "links": [["내 인생 닭한마리", "https://youtube.com/shorts/vN_M6SfNxrc", "다빈테이블", "", "내 인생 닭한마리 레시피!!🤎🍗"], ["사 먹을 필요 없는 홈 레시피", "https://youtube.com/shorts/No39Si7auGk", "마마조", "", "🐔닭 한마리 홈 레시피! 사 먹을 필요 없어요!"]], "also": ""},
 {"cat": "soup", "name": "소고기 국밥", "memo": "", "links": [["", "https://www.instagram.com/reel/DVU6Hz4kd4O/"]], "also": ""},
 {"cat": "soup", "name": "애호박국밥", "memo": "", "links": [["", "https://naver.me/5KqrLHiV"]], "also": ""},
@@ -296,7 +296,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='def9dfabd5';
+const VERSION='9d2474caf4';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
