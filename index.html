@@ -178,7 +178,7 @@ const RECIPES=[
 {"cat": "chinese", "name": "짜장면", "memo": "", "links": [["이연복 중국집 짜장면", "https://youtu.be/tQUTkWfHdO8", "이연복의 복주머니", "", "[이연복] 중국집 짜장면"], ["11일간 맛 흉내내기", "https://youtu.be/odiJw4yg3yw", "이곤 머지", "파는 짜장면 맛을 최대한 흉내 내는 과정. 핵심은 생강이고, 이연복 레시피로 마무리됨", "11일 동안 짜장면 만들면 벌어지는 일"], ["미담채 분말 유니짜장", "https://youtu.be/wkSDwjJAffI", "아하부장", "", "[초간단 5분] 그동안의 짜장 레시피는 다 잊으세요 드디어 짜장분말로 중국집 유니짜장 100% 따라잡기"], ["errrmat 채널 (영상 아님)", "https://youtube.com/@errrmat"]], "also": "자장면"},
 {"cat": "chinese", "name": "짜파게티 간짜장", "memo": "", "links": [["", "https://www.instagram.com/reel/DUxOhBYEnW3/"]], "also": ""},
 {"cat": "chinese", "name": "짜장 양념", "memo": "", "links": [["", "https://www.instagram.com/reel/DXfo__vyUTk/"]], "also": "소스"},
-{"cat": "chinese", "name": "짬뽕", "memo": "", "links": [["고기 짬뽕", "https://youtu.be/-Dr6TGUSUTg"], ["이연복 셰프 굴짬뽕", "https://youtube.com/shorts/r8rGj8JzoFk", "따라해봄", "", "이연복셰프님 굴짬뽕 ( 해장미쳤어요 )"], ["차돌짬뽕", "https://www.instagram.com/reel/DOOJfqygero/"], ["비공개로 바뀐 영상", "https://youtu.be/RQoaS7dcLuw"], ["불맛 짬뽕 비밀 3가지", "https://youtu.be/HxbF14ym9DE", "아하부장", "", "불맛 짬뽕 만들기, 전문점 짬뽕의 3가지 핵심비밀"], ["", "https://www.instagram.com/reel/DVuQu1rE9do/"]], "also": ""},
+{"cat": "chinese", "name": "짬뽕", "memo": "", "links": [["고기 짬뽕", "https://youtu.be/-Dr6TGUSUTg"], ["이연복 셰프 굴짬뽕", "https://youtube.com/shorts/r8rGj8JzoFk", "따라해봄", "", "이연복셰프님 굴짬뽕 ( 해장미쳤어요 )"], ["차돌짬뽕", "https://www.instagram.com/reel/DOOJfqygero/"], ["불맛 짬뽕 비밀 3가지", "https://youtu.be/HxbF14ym9DE", "아하부장", "", "불맛 짬뽕 만들기, 전문점 짬뽕의 3가지 핵심비밀"], ["", "https://www.instagram.com/reel/DVuQu1rE9do/"]], "also": ""},
 {"cat": "chinese", "name": "탕수육", "memo": "", "links": [["", "https://www.instagram.com/p/DcNzzsLI6ZV/?img_index=7"]], "also": "돼지고기"},
 {"cat": "chinese", "name": "고추잡채", "memo": "", "links": [["사 먹을 필요 없는 고추잡채", "https://youtube.com/shorts/GEiai4uh45E", "킴서울", "", "Food you don't have to buy #Gochujapchae"]], "also": ""},
 {"cat": "chinese", "name": "중쉐프", "memo": "", "links": [["", "https://youtu.be/kVq-TorG7ds"]], "also": ""},
@@ -191,7 +191,6 @@ const RECIPES=[
 {"cat": "side", "name": "알배추볶음", "memo": "", "links": [["", "https://naver.me/FDG5OIku"], ["", "https://youtu.be/ZYaXo3TZzkk"]], "also": "알배추 볶음"},
 {"cat": "side", "name": "버터 표고버섯볶음", "memo": "", "links": [["살 안 찌는 야식", "https://youtube.com/shorts/hPLNKbPNxac", "김진순 점심시간", "", "살 안찌는 야식, 알려드릴게요!"]], "also": "표고버섯 볶음"},
 {"cat": "side", "name": "어묵볶음", "memo": "", "links": [["반찬가게 인기 1위", "https://youtube.com/shorts/wyPm621Q0TE", "자취요리신", "", "반찬가게에서 가장 많이 팔림"], ["기사식당 스타일", "https://youtube.com/shorts/AG73JYvM7D0", "김진순 점심시간", "숫자 10만 기억하면 되는 양념", "숫자 10만 기억하면, 기사식당 스타일 어묵볶음 간단해요👏👏"]], "also": "오뎅"},
-{"cat": "side", "name": "진미채", "memo": "", "links": [["삭제된 영상", "https://youtube.com/shorts/_mHoKOYoqec"]], "also": "오징어채"},
 {"cat": "side", "name": "잡채", "memo": "", "links": [["", "https://www.instagram.com/reel/DPTs_nRk5c_/"]], "also": "당면"},
 {"cat": "egg", "name": "계란말이", "memo": "", "links": [["", "https://naver.me/G1mzHFj9"]], "also": "달걀말이"},
 {"cat": "egg", "name": "반숙 계란", "memo": "", "links": [["", "https://www.instagram.com/reel/DZzlJjgh87i/"]], "also": "달걀 삶기"},
@@ -296,7 +295,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='c5af882350';
+const VERSION='95f564819b';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
