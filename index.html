@@ -156,6 +156,7 @@ const RECIPES=[
 {"cat": "noodle", "name": "간장비빔국수", "memo": "", "links": [["인생 간장국수", "https://youtube.com/shorts/bI0ceoR9TtQ", "살림팝", "", "인생간장국수"]], "also": ""},
 {"cat": "noodle", "name": "메밀 막국수", "memo": "", "links": [["", "https://naver.me/xenr4ULD", "", "고추장 버전 (메밀, 소면, 칼국수)"]], "also": ""},
 {"cat": "noodle", "name": "쫄면", "memo": "", "links": [["", "https://www.instagram.com/reel/DXbY-sokvW4/"]], "also": ""},
+{"cat": "noodle", "name": "볶음면", "memo": "", "links": [["차돌해물볶음면", "https://www.instagram.com/reel/DhKvzg1hLGe/"]], "also": "차돌박이 해물 새우 관자"},
 {"cat": "noodle", "name": "볶음라면", "memo": "", "links": [["중국집 사장님 비법", "https://youtube.com/shorts/fzy1Gi5j2l8", "김진순 점심시간", "", "중국집 사장님이 알려준, 볶음라면 레시피! 🍜🔥"]], "also": "라면"},
 {"cat": "noodle", "name": "냉면", "memo": "", "links": [["2천 원 냉면 제품", "https://youtube.com/shorts/sGy7vMFRBLU", "모여라 친구들", "물, 비빔, 만두 제품", "2,000원에 전부 털린 냉면"], ["\"아니 이게 되네?\" 냉면", "https://youtube.com/shorts/yXKOCthwOfU", "킴서울", "", "아니 이게 되네?"], ["안 믿기는 맛, 물냉면", "https://youtu.be/RsZu8iTLPjE", "마싯군 썰맨", "", "저도 처음엔 이 냉면 맛을 믿지 않았어요"]], "also": "비빔냉면"},
 {"cat": "noodle", "name": "냉모밀", "memo": "", "links": [["", "https://naver.me/F2ntYAJL"]], "also": "메밀"},
@@ -295,7 +296,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='0e5766ef30';
+const VERSION='bbdaa62898';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
