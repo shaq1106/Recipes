@@ -99,7 +99,8 @@ const RECIPES=[
 {"cat": "chicken", "name": "닭볶음탕", "memo": "", "links": [["", "https://naver.me/5pqEf510", "", "고춧가루 4, 고추장 3, 진간장 3, 물엿 3, 다진 마늘 3, 굴소스 1, 맛술 10"]], "also": "닭도리탕"},
 {"cat": "chicken", "name": "닭도리탕", "memo": "", "links": [["전문점 따라잡기", "https://youtu.be/3kjgtUafTek", "아하부장", "고춧가루 8, 진간장 2, 미림 2, 굴소스 1, 다진 마늘 1, 소고기 다시다 1, 미원 약간", "기본 닭볶음탕 레시피! 닭도리탕의 평범한 비밀! 전문점 따라잡기 시즌5 \"닭고기\""]], "also": "닭볶음탕"},
 {"cat": "chicken", "name": "닭찜", "memo": "", "links": [["닭다리로 만드는 찜", "https://youtube.com/shorts/wIjXdEHeSeM", "먹블리", "", "#삼계탕 말고 #닭다리 찜 어때요?"]], "also": ""},
-{"cat": "chicken", "name": "대파닭구이", "memo": "", "links": [["소금, 후추만", "https://youtube.com/shorts/R1cJB-k2UaA", "톡톡언니", "닭다리살 소금구이", "‼️닭다리살소금구이"], ["간장·굴소스 양념", "https://www.instagram.com/reel/DXBAhCxkepU/", "", "+ 간장, 굴소스, 설탕, 맛술, 다진 마늘"], ["+ 고춧가루, 케첩", "https://www.instagram.com/reel/DWpZ6cUhGoo/"]], "also": ""},
+{"cat": "chicken", "name": "대파닭구이", "memo": "", "links": [["소금, 후추만", "https://youtube.com/shorts/R1cJB-k2UaA", "톡톡언니", "닭다리살 소금구이", "‼️닭다리살소금구이"], ["간장·굴소스 양념", "https://www.instagram.com/reel/DXBAhCxkepU/", "", "+ 간장, 굴소스, 설탕, 맛술, 다진 마늘"]], "also": ""},
+{"cat": "chicken", "name": "집코바", "memo": "", "links": [["졸이듯이 볶는 양념", "https://www.instagram.com/reel/DWpZ6cUhGoo/", "", "양념장(1T=15cc): 고춧가루 3T, 진간장 4T, 미림 1T, 굴소스 2T, 다진 마늘 1.5T, 케첩 2T, 물 3T, 설탕 1T, 물엿 또는 올리고당 3~4T, 순후추 1티스푼. 당도는 입맛에 맞게 조절. 졸이듯이 볶아 주는 게 핵심."]], "also": "지코바 대파닭구이"},
 {"cat": "chicken", "name": "치킨 구이", "memo": "", "links": [["", "https://www.instagram.com/reel/DSr8ckaE5Zt/"]], "also": "닭구이"},
 {"cat": "chicken", "name": "간장치킨", "memo": "", "links": [["안 튀기는 허니콤보맛", "https://youtu.be/6X4m70GxZ_g", "밥차남", "", "튀기지 않아도 바삭한 순살 간장 치킨 레시피!! 허니콤보맛 👍"]], "also": ""},
 {"cat": "chicken", "name": "지코바", "memo": "", "links": [["5천 원으로 지코바 맛", "https://youtu.be/F_VwcfK6-b0", "쿡꾸", "", "24,500원 지코바, 단돈 5,000원으로 똑같이 만드는 법 (본사 시청 금지)"]], "also": "치킨 숯불양념"},
@@ -295,7 +296,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='95f564819b';
+const VERSION='68a6a44c64';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
