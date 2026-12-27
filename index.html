@@ -181,7 +181,7 @@ const RECIPES=[
 {"cat": "chinese", "name": "짜장면", "memo": "", "links": [["이연복 중국집 짜장면", "https://youtu.be/tQUTkWfHdO8", "이연복의 복주머니", "", "[이연복] 중국집 짜장면"], ["11일간 맛 흉내내기", "https://youtu.be/odiJw4yg3yw", "이곤 머지", "파는 짜장면 맛을 최대한 흉내 내는 과정. 핵심은 생강이고, 이연복 레시피로 마무리됨", "11일 동안 짜장면 만들면 벌어지는 일"], ["미담채 분말 유니짜장", "https://youtu.be/wkSDwjJAffI", "아하부장", "", "[초간단 5분] 그동안의 짜장 레시피는 다 잊으세요 드디어 짜장분말로 중국집 유니짜장 100% 따라잡기"], ["errrmat 채널 (영상 아님)", "https://youtube.com/@errrmat"]], "also": "자장면"},
 {"cat": "chinese", "name": "짜파게티 간짜장", "memo": "", "links": [["", "https://www.instagram.com/reel/DUxOhBYEnW3/"]], "also": ""},
 {"cat": "chinese", "name": "짜장 양념", "memo": "", "links": [["", "https://www.instagram.com/reel/DXfo__vyUTk/"]], "also": "소스"},
-{"cat": "chinese", "name": "짬뽕", "memo": "", "links": [["고기 짬뽕", "https://youtu.be/-Dr6TGUSUTg"], ["이연복 셰프 굴짬뽕", "https://youtube.com/shorts/r8rGj8JzoFk", "따라해봄", "", "이연복셰프님 굴짬뽕 ( 해장미쳤어요 )"], ["차돌짬뽕", "https://www.instagram.com/reel/DOOJfqygero/"], ["불맛 짬뽕 비밀 3가지", "https://youtu.be/HxbF14ym9DE", "아하부장", "", "불맛 짬뽕 만들기, 전문점 짬뽕의 3가지 핵심비밀"], ["", "https://www.instagram.com/reel/DVuQu1rE9do/"], ["여경래 차돌짬뽕", "https://www.instagram.com/reel/DWGgOadkvz4/"]], "also": ""},
+{"cat": "chinese", "name": "짬뽕", "memo": "", "links": [["고기 짬뽕", "https://youtu.be/-Dr6TGUSUTg"], ["이연복 셰프 굴짬뽕", "https://youtube.com/shorts/r8rGj8JzoFk", "따라해봄", "", "이연복셰프님 굴짬뽕 ( 해장미쳤어요 )"], ["차돌짬뽕", "https://www.instagram.com/reel/DOOJfqygero/"], ["불맛 짬뽕 비밀 3가지", "https://youtu.be/HxbF14ym9DE", "아하부장", "", "불맛 짬뽕 만들기, 전문점 짬뽕의 3가지 핵심비밀"], ["", "https://www.instagram.com/reel/DVuQu1rE9do/"], ["여경래 차돌짬뽕", "https://www.instagram.com/reel/DWGgOadkvz4/"], ["볶음짬뽕", "https://www.instagram.com/reel/DfKABvMR-Ns/", "", "여경래 차돌짬뽕과 똑같고, 물 조금과 전분물을 추가하는 것이 다른 포인트."]], "also": ""},
 {"cat": "chinese", "name": "탕수육", "memo": "", "links": [["", "https://www.instagram.com/p/DcNzzsLI6ZV/?img_index=7"]], "also": "돼지고기"},
 {"cat": "chinese", "name": "고추잡채", "memo": "", "links": [["사 먹을 필요 없는 고추잡채", "https://youtube.com/shorts/GEiai4uh45E", "킴서울", "", "Food you don't have to buy #Gochujapchae"]], "also": ""},
 {"cat": "chinese", "name": "중쉐프", "memo": "", "links": [["", "https://youtu.be/kVq-TorG7ds"]], "also": ""},
@@ -298,7 +298,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='59969fc3ac';
+const VERSION='6f3c27a47e';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
