@@ -149,7 +149,7 @@ const RECIPES=[
 {"cat": "rice", "name": "닭다리살 덮밥", "memo": "", "links": [["", "https://www.instagram.com/p/DT-GuYUAUAQ/"]], "also": ""},
 {"cat": "rice", "name": "유부초밥", "memo": "", "links": [["호텔 셰프의 유부초밥", "https://youtu.be/5DUsppH-Q0k", "오늘한입", "", "초보도 유부초밥 만들 때 이것만 알면 고수 됩니다~! 특급호텔 한식당에서 제가 직접 만들었습니다 유부초밥 2인분 집밥 요리레시피"], ["참치마요 유부초밥", "https://youtube.com/shorts/R6laORf7hr4", "오메추", "", "간단하고 맛있는 참치마요 유부초밥"], ["오이크래미 유부초밥", "https://youtube.com/shorts/dUNs2u9kRso", "나미 홈쿡", "", "💟오이크래미 유부초밥💟유부초밥을 💕더 맛있게 먹는 방법💓#나미집밥#오이크래미#유부초밥#쉬운레시피#간단레시피#오늘도요리#자취요리#요리"]], "also": ""},
 {"cat": "rice", "name": "라면밥", "memo": "", "links": [["나는 자연인이다 라면밥", "https://youtube.com/shorts/Im0fuEfAGmo", "수산탐정", "", "나는 자연인이다 라면밥 레시피가 역주행 중인 이유"]], "also": ""},
-{"cat": "rice", "name": "푸팟퐁커리", "memo": "", "links": [["튀긴 크래미 커리", "https://www.instagram.com/reel/DhHQYOiS-Q3/", "", "재료: 크래미 큰 것 6개(작은 것은 8개 정도), 고체 카레 2조각, 코코넛밀크 400ml(없으면 우유), 굴소스 반 스푼, 참치액 1스푼, 계란 2개, 양파 1개, 버터 1조각, 다진 마늘 1스푼, 전분가루 2스푼, 후추, 페페론치노(취향껏)\n1. 크래미를 으깨서 찢어 전분가루를 뿌리고, 기름을 둘러 튀기듯 굽기(채망에 기름 빼기)\n2. 그 팬에 버터 1조각, 다진 마늘 1스푼을 볶다가 양파를 넣고, 노릇해지면 크래미 2~3개를 찢어 넣고 볶기\n3. 코코넛밀크 400ml, 고체 카레 2조각, 굴소스 0.5, 참치액 1을 넣고 잘 풀어 섞기\n4. 끓으면 계란 2개를 풀어 약불에서 뭉근하게 끓이기(마지막에 후추)\n5. 밥 위에 커리, 튀긴 크래미, 페페론치노 올리기"]], "also": "푸팟퐁카레 카레 게맛살 태국"},
+{"cat": "rice", "name": "푸팟퐁커리", "memo": "", "links": [["튀긴 크래미 커리", "https://www.instagram.com/reel/DhHQYOiS-Q3/", ""]], "also": "푸팟퐁카레 카레 게맛살 태국"},
 {"cat": "rice", "name": "치킨 카레", "memo": "", "links": [["", "https://www.instagram.com/reel/Dev-yg0P76e/"]], "also": "닭"},
 {"cat": "noodle", "name": "비빔국수", "memo": "", "links": [["", "https://www.instagram.com/reel/Dd54CRHMWwg/"], ["", "https://www.instagram.com/reel/DSm8JjhE1wk/"], ["", "https://www.instagram.com/p/DVI7VBREknr/"], ["황금레시피 양념", "https://youtu.be/rYcDmaqne6w", "첫째아들", "", "비빔국수만 수백번 삶아봤습니다! 비빔국수에 \"이걸\" 꼭 넣어보세요~! / 비빔국수 만들기, 비빔국수 양념, 비빔국수 황금레시피"]], "also": ""},
 {"cat": "noodle", "name": "참치 비빔국수", "memo": "", "links": [["", "https://naver.me/FjCvbpWV"]], "also": ""},
@@ -298,7 +298,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='9a7cf40bc6';
+const VERSION='792d135097';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
