@@ -175,7 +175,7 @@ const RECIPES=[
 {"cat": "pasta", "name": "계란 파스타", "memo": "", "links": [["", "https://youtu.be/65mDuv4nsQY"]], "also": "달걀"},
 {"cat": "pasta", "name": "갈릭 누들", "memo": "", "links": [["", "https://www.instagram.com/reel/DVQwM2_Elns/"]], "also": "마늘"},
 {"cat": "pasta", "name": "크림 수프", "memo": "", "links": [["", "https://youtu.be/fYGAed66_YI"]], "also": "스프"},
-{"cat": "pasta", "name": "양송이 수프", "memo": "", "links": [["유지만의 양송이 수프", "https://youtube.com/shorts/aFfYo2Z47jM", "유지만", "", "없으면 없을수록 맛있는 음식"]], "also": "스프 버섯"},
+{"cat": "pasta", "name": "양송이 수프", "memo": "", "links": [["유지만의 양송이 수프", "https://youtube.com/shorts/aFfYo2Z47jM", "유지만", "", "없으면 없을수록 맛있는 음식"], ["아웃백 양송이스프", "https://www.instagram.com/reel/Dg7J53Jij9H/"]], "also": "스프 버섯"},
 {"cat": "pasta", "name": "코울슬로", "memo": "", "links": [["", "https://www.instagram.com/reel/DWP9Q-4B7iY/"], ["초간단 코울슬로", "https://youtu.be/2BvBrecFJS0", "정호영", "", "이젠 사먹지 마세요~ 초간단 코울슬로 레시피 공개합니다!"]], "also": "코슬로 코우슬로 양배추 샐러드"},
 {"cat": "pasta", "name": "연근 샐러드", "memo": "", "links": [["", "https://youtu.be/vRY411fs690"]], "also": ""},
 {"cat": "chinese", "name": "짜장면", "memo": "", "links": [["이연복 중국집 짜장면", "https://youtu.be/tQUTkWfHdO8", "이연복의 복주머니", "", "[이연복] 중국집 짜장면"], ["11일간 맛 흉내내기", "https://youtu.be/odiJw4yg3yw", "이곤 머지", "파는 짜장면 맛을 최대한 흉내 내는 과정. 핵심은 생강이고, 이연복 레시피로 마무리됨", "11일 동안 짜장면 만들면 벌어지는 일"], ["미담채 분말 유니짜장", "https://youtu.be/wkSDwjJAffI", "아하부장", "", "[초간단 5분] 그동안의 짜장 레시피는 다 잊으세요 드디어 짜장분말로 중국집 유니짜장 100% 따라잡기"], ["errrmat 채널 (영상 아님)", "https://youtube.com/@errrmat"]], "also": "자장면"},
@@ -298,7 +298,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='b523c59f5d';
+const VERSION='8ac3fd4e42';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
