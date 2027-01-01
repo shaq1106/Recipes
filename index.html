@@ -200,6 +200,7 @@ const RECIPES=[
 {"cat": "egg", "name": "감동란", "memo": "", "links": [["만드는 꿀팁 3가지", "https://youtube.com/shorts/W6_qyUZhJxQ", "유지남자", "", "감동란 만드는 꿀팁 3가지"], ["껍질째 만드는 감동란", "https://youtube.com/shorts/qJryf3BZ1RA", "애리부엌", "", "요리 52탄 감동란(껍질째)"]], "also": "계란 달걀"},
 {"cat": "egg", "name": "수란", "memo": "", "links": [["10분에 4~5개 한꺼번에", "https://youtu.be/RwUYy0PSewk", "뚝딱", "", "아침식사로 딱! 10분이면 수란 4~5개 한꺼번에 만들 수 있어요."]], "also": "계란 달걀"},
 {"cat": "snack", "name": "떡볶이", "memo": "", "links": [["양념 간단한 떡볶이", "https://youtube.com/shorts/V-P2wMRbqCw", "쿡잇파파", "포인트: 떡을 물에 충분히 불려야 함", "진짜 최고의 떡볶이... 양념 이게 전분데 이맛 실화임?"], ["\"맛없으면 욕하세요\"", "https://youtube.com/shorts/I7HTrRSKzcA", "킴서울", "", "이거 맛없으면 저를 욕하세요"], ["멸치육수 없는 떡볶이", "https://youtu.be/roA-HHX9-GU", "윤이련", "멸치육수와 다진 마늘을 넣지 않음", "떡볶이에 제발 멸치육수나 다진마늘 이런거 넣지마세요~ 떡볶이 만드는법"], ["6년 연구한 떡볶이", "https://youtu.be/g6K87STXV-k", "쿡잇파파", "", "6년을 갈아 넣은 떡볶이 양념에 저희 딸이 접시까지 핥아 먹고 있네요. 한번 달려 보입시다~"]], "also": ""},
+{"cat": "snack", "name": "탕수육전", "memo": "", "links": [["김진순 탕수육전", "https://www.instagram.com/reel/DLujkuKTdte/"]], "also": "부침개"},
 {"cat": "snack", "name": "야채전", "memo": "", "links": [["10배 맛있게 부치는 법", "https://youtube.com/shorts/GafUC84O6U0", "정스케이푸드", "", "야채전, 그냥 부치지 마세요! 이렇게 하면 10배 맛있어요 ✨#shorts"]], "also": "부침개"},
 {"cat": "snack", "name": "라이스페퍼 야채전", "memo": "", "links": [["밀가루 없이 바삭한 술안주", "https://youtube.com/shorts/izFK0yvJw6k", "미니워니쿡", "", "바삭바삭 노밀가루 라이스페이퍼 야채전 술안주 만들기 #술안주 #요리 #레시피 #shorts"]], "also": ""},
 {"cat": "snack", "name": "라이스페퍼 계란전", "memo": "", "links": [["라이스페이퍼에 계란 올리기", "https://youtube.com/shorts/9SCX2ioyG4w", "퇴근후살림", "", "라이스페이퍼에 계란을 올려봤더니?!🍳"]], "also": "달걀"},
@@ -298,7 +299,7 @@ $('cats').addEventListener('click',e=>{const b=e.target.closest('button');if(b){
 if(LIKE)addEventListener('storage',e=>{if(e.key===STORE||e.key===null){likes=load();mark();if(cur==='like'&&!$('q').value.trim())count()}});
 // 웹사이트는 늘 좋아요한 레시피로 시작한다. 좋아요가 없으면 안내 문구가 첫 화면이다
 const START=LIKE?'like':'';cur=START;
-const VERSION='9067d1dbed';
+const VERSION='29aa07063b';
 const update=async first=>{
   try{
     const {v}=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json();
